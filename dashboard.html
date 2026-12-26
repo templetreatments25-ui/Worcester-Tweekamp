@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><title>Worcester Tweekamp club dashboard</title>
+<meta name="claude:search" content="Private club dashboard for Worcester Tweekamp. It shows quiz completions, participant summaries, an email list and unfinished quizzes.">
+<style>
+:root{--bg:#f3f8f7;--ink:#0f2a33;--card:#fff;--line:#c9dcd9;--blue:#0b5cad;--hero:#0b3d5c;--sun:#f2b84b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1c22;--ink:#e8f3f1;--card:#132a32;--line:#2a4650;--blue:#9bcbf7;--hero:#06242f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1c22;--ink:#e8f3f1;--card:#132a32;--line:#2a4650;--blue:#9bcbf7;--hero:#06242f}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Verdana,sans-serif}
+header{background:var(--hero);color:#fff;padding:1.2rem;border-bottom:6px solid var(--sun)}h1,h2{font-family:'Trebuchet MS',sans-serif;line-height:1.2}h1{margin:0}
+main{max-width:52rem;margin:auto;padding:1rem}
+ul.n{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1.5rem}.n b{display:block;font-size:2.6rem;color:var(--blue)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;margin:.5rem 0}summary{cursor:pointer;font-weight:700}
+button{font:inherit;padding:.6rem 1rem;border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:8px;margin:0 .5rem .5rem 0}
+:focus-visible{outline:4px solid var(--sun)}pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+</style></head><body><header><h1>Worcester Tweekamp club dashboard</h1><div id="note">Run. Swim. Belong.</div></header>
+<main><h2>Totals</h2><ul class="n" id="totals"></ul><h2>Participants</h2><div id="people">Loading…</div>
+<h2>Email list</h2><button id="copy">Copy email addresses</button><button id="csv">Download list</button><p id="msg" role="status"></p><pre id="list"></pre>
+<h2>Unfinished quizzes</h2><ul id="left"></ul><div id="extra"></div></main>
+<script>
+const NAME={q1:"Disabled athlete",q2:"Volunteer"},$=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function show(rows){
+ const done=rows.filter(r=>r.done),open=rows.filter(r=>!r.done&&Date.now()-new Date(r.updated)>18e5);
+ $("totals").innerHTML=[["athlete quizzes completed",done.filter(r=>r.quiz==="q1").length],["volunteer quizzes completed",done.filter(r=>r.quiz==="q2").length],["quizzes not submitted",open.length]].map(x=>`<li><b>${x[1]}</b>${x[0]}</li>`).join("");
+ $("people").innerHTML=done.map(r=>`<details><summary>${esc(r.first)} ${esc(r.last)}, ${NAME[r.quiz]}, ${r.score} out of 10</summary><p>${esc(r.email)}, ${esc(r.phone)}<br>${new Date(r.updated).toLocaleDateString("en-ZA")}, ${r.lang==="af"?"Afrikaans":"English"}. Email ${r.emailed?"sent":"not sent"}.</p><ul>${Object.entries(r.answers||{}).filter(a=>a[1]&&!/name|mail|phone|mobile/i.test(a[0])).map(a=>`<li>${esc(a[0])} <b>${esc(a[1])}</b></li>`).join("")}</ul></details>`).join("")||"No completed quizzes yet.";
+ const mails=[...new Set(done.map(r=>r.email.toLowerCase()))];
+ $("list").textContent=mails.join("\n");
+ $("copy").onclick=()=>navigator.clipboard.writeText(mails.join(", ")).then(()=>$("msg").textContent="Copied.",()=>$("msg").textContent="Could not copy. Select the list below.");
+ $("csv").onclick=()=>{const c=v=>'"'+String(v??"").replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',a=document.createElement("a");a.href=URL.createObjectURL(new Blob([["First,Last,Email,Phone,Quiz",...done.map(r=>[r.first,r.last,r.email,r.phone,NAME[r.quiz]].map(c).join(","))].join("\n")],{type:"text/csv"}));a.download="tweekamp-list.csv";a.click()};
+ const at={};open.forEach(r=>{const k=NAME[r.quiz]+" quiz, stopped at step "+(r.step+1);at[k]=(at[k]||0)+1});
+ $("left").innerHTML=Object.entries(at).map(a=>`<li>${a[0]}: ${a[1]}</li>`).join("")||"<li>None.</li>";
+}
+/*DATA*/fetch("/api/data").then(r=>r.json()).then(show).catch(()=>$("people").textContent="Could not load. Refresh the page to try again.");
+</script></body></html>
