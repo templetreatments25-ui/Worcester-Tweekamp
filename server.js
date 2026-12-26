@@ -4,7 +4,7 @@ db.on("error",e=>console.error("Database:",e.message));
 const {DASH_PASSWORD:PW,MAIL_URL,MAIL_SECRET}=process.env;
 const SITE="https://worcester-tweekamp-production.up.railway.app";
 const clean=(v,n=200)=>String(v??"").replace(/[\r\n]+/g," ").slice(0,n);
-const PAGES={"/":"index.html","/index.html":"index.html","/google341bb02d7c6972db.html":"google341bb02d7c6972db.html","/dashboard":"dashboard.html"};
+const PAGES={"/":"index.html","/index.html":"index.html","/google341bb02d7c6972db.html":"google341bb02d7c6972db.html","/dashboard":"dashboard.html","/copyright":"copyright.html","/privacy":"privacy.html","/terms":"terms.html"};
 const CACHE={};
 for(const f of new Set(Object.values(PAGES))){const b=fs.readFileSync(path.join(__dirname,f));CACHE[f]={b,z:zlib.gzipSync(b)}}
 const TYPES={".mp4":"video/mp4",".jpg":"image/jpeg",".mp3":"audio/mpeg"};
@@ -23,6 +23,12 @@ function media(req,res,name){
   if(req.method==="HEAD")return res.end();
   const s=fs.createReadStream(file,{start:a,end:z});s.on("error",()=>res.destroy());res.on("close",()=>s.destroy());s.pipe(res);
 }
+function whatsapp(r){
+  let n=String(r.phone||"").replace(/\D/g,"");if(/^0\d{9}$/.test(n))n="27"+n.slice(1);
+  if(!r.done||!/^\d{11,15}$/.test(n))return null;
+  const t=email(r.first||"",r.lang).body.replace("reply to this email","reply to this message").replace("op hierdie e-pos","op hierdie boodskap");
+  return `https://wa.me/${n}?text=${encodeURIComponent(t)}`;
+}
 async function send(p){
   if(!MAIL_URL)return false;
   const name=p.first.replace(/[^\p{L}\p{M}' -]/gu,"").slice(0,30);
@@ -40,7 +46,7 @@ http.createServer(async(req,res)=>{
       if(!PW||!same(given.slice(given.indexOf(":")+1),PW))return out(401,"Password needed","text/plain",{"WWW-Authenticate":'Basic realm="Club dashboard"',"Cache-Control":"no-store"});
     }
     if(req.method==="GET"||req.method==="HEAD"){
-      if(url==="/api/data")return out(200,JSON.stringify((await db.query("select * from q order by updated desc")).rows),"application/json",{"Cache-Control":"no-store"});
+      if(url==="/api/data")return out(200,JSON.stringify((await db.query("select * from q order by updated desc")).rows.map(r=>({...r,whatsapp:whatsapp(r)}))),"application/json",{"Cache-Control":"no-store"});
       if(url==="/health"){await db.query("select 1 from q limit 1");return out(200,"ok")}
       if(url==="/robots.txt")return out(200,`User-agent: *\nAllow: /\nDisallow: /dashboard\nDisallow: /api/\nSitemap: ${SITE}/sitemap.xml\n`);
       if(url==="/sitemap.xml")return out(200,`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/</loc><lastmod>2026-12-26</lastmod></url></urlset>\n`,"application/xml");

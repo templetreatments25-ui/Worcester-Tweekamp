@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Worcester Tweekamp is a running and swimming club for blind, visually impaired and disabled people in Worcester, Western Cape. Join as an athlete or volunteer as a guide.">
 <link rel="canonical" href="https://worcester-tweekamp-production.up.railway.app/">
-<meta property="og:type" content="website"><meta property="og:title" content="Worcester Tweekamp: Run. Swim. Belong."><meta property="og:description" content="Running and swimming for blind, visually impaired and disabled people in Worcester, Western Cape."><meta property="og:url" content="https://worcester-tweekamp-production.up.railway.app/"><meta property="og:image" content="https://worcester-tweekamp-production.up.railway.app/media/video4.jpg"><meta property="og:locale" content="en_ZA">
+<meta property="og:type" content="website"><meta property="og:title" content="Worcester Tweekamp: Run. Swim. Belong."><meta property="og:description" content="Running and swimming for blind, visually impaired and disabled people in Worcester, Western Cape."><meta property="og:url" content="https://worcester-tweekamp-production.up.railway.app/"><meta property="og:image" content="https://worcester-tweekamp-production.up.railway.app/media/logo.jpg"><meta property="og:locale" content="en_ZA">
 <meta name="keywords" content="Worcester, run, running, swimming, Innovation for the Blind, blind, visually impaired, twiakamp, tweekamp, exercise, fit, special needs swim">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsClub", "name": "Worcester Tweekamp", "alternateName": ["Tweekamp", "Twiakamp", "Worcester Twiakamp"], "url": "https://worcester-tweekamp-production.up.railway.app/", "slogan": "Run. Swim. Belong.", "description": "Running, swimming and exercise for blind, visually impaired and special needs athletes in Worcester. Started through Innovation for the Blind.", "areaServed": "Worcester, Western Cape", "address": {"@type": "PostalAddress", "addressLocality": "Worcester", "addressRegion": "Western Cape", "addressCountry": "ZA"}, "location": {"@type": "Place", "name": "Worcester Gymnasium", "address": "Worcester, Western Cape, South Africa"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "17:15", "closes": "18:15"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "17:15", "closes": "18:15"}]}</script>
 <style>
@@ -26,7 +26,7 @@ h1{font-size:clamp(2.2rem,7vw,4rem);margin:0 0 .5rem}h2{font-size:clamp(1.6rem,4
 p{max-width:68ch}
 a{color:var(--blue-d)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 5px var(--hero)}
-.skip{position:absolute;left:8px;top:-60px;background:var(--sun);color:#000;padding:.7rem 1rem;z-index:50;border-radius:6px}.skip:focus{top:8px}
+.skip{position:absolute;left:8px;top:-200px;background:var(--sun);color:#000;padding:.7rem 1rem;z-index:50;border-radius:6px}.skip:focus{top:8px}
 header.bar{position:sticky;top:0;z-index:20;background:var(--hero);color:#fff;padding:.5rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
 .bar .brand{font:700 1.15rem "Trebuchet MS",sans-serif;margin-right:auto;color:#fff;text-decoration:none}
 .bar nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem}
@@ -74,7 +74,7 @@ dialog{border:0;border-radius:16px;max-width:460px;padding:1.5rem;background:var
 .desc{font-size:1.05rem;color:var(--ink);margin:.6rem 0 0;padding:.8rem 1rem;border-left:4px solid var(--green);background:var(--card);border-radius:8px;text-align:left}.desc[hidden]{display:none}
 .descBtn{margin-top:.5rem}.hero .descBtn{color:#fff;border-color:#fff}.hero .txt p.desc{color:var(--ink)}
 .ctl{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
-footer{background:var(--hero);color:#e8f3f1;padding:2rem 1.25rem}footer a{color:#bfe3ff}
+footer{background:var(--hero);color:#e8f3f1;padding:2rem 1.25rem}footer a{color:#bfe3ff}footer .mini{color:#e8f3f1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -100,31 +100,37 @@ footer{background:var(--hero);color:#e8f3f1;padding:2rem 1.25rem}footer a{color:
 <main id="main" tabindex="-1">
 <div class="hero" id="top">
  <figure>
-  <!-- Replace src with the real Worcester Tweekamp logo file when it is ready -->
-  <img id="logo" alt="" hidden style="position:static;width:auto;height:auto;max-height:160px;margin:2rem auto 0;display:block">
   <div class="txt" style="text-align:center;background:none">
    
+   <img id="logo" src="/media/logo.jpg" width="830" height="912" alt="Worcester Tweekamp club logo: Run, Swim, Belong" style="position:static;width:min(300px,70vw);height:auto;margin:0 auto 1.25rem;display:block;border-radius:18px;background:#fff">
    <h1 data-i="h1">Run. Swim. Belong.</h1>
    <p data-i="sub">Worcester Tweekamp gives people living with disabilities a place to run, swim and belong.</p>
    <p><a class="btn" href="#join" style="background:var(--green);border-color:var(--green);color:#fff;text-decoration:none;display:inline-block;font-weight:700" data-i="cta">Join the club</a></p>
    <p><button type="button" class="descBtn" data-k="P" aria-expanded="false" aria-controls="d0">Read description</button></p>
-   <p class="desc" id="d0" data-i="vDesc0" hidden tabindex="-1">Description: a blue and green banner with the club’s message, Sport is for everyone, and a button to join the club.</p>
+   <p class="desc" id="d0" data-i="vDesc0" hidden tabindex="-1">Description: the club logo. A runner and a swimmer in front of blue mountains, vineyards and a white church, above the words Worcester Tweekamp Club: Run, Swim, Belong.</p>
   </div>
  </figure>
  <h2 class="live" data-i="hPhoto">Welcome to Worcester Tweekamp</h2>
 </div>
 <div class="marq" aria-hidden="true"><span class="run">Running · Swimming · Teamwork · Friendship · Inclusion · Boland Tweekamp · Running · Swimming · Teamwork · Friendship · Inclusion · Boland Tweekamp ·&nbsp;</span></div>
 
+<section id="club" class="alt"><div class="in">
+ <h2 data-i="hClub">Our club</h2>
+ <img src="/media/club.jpg" width="1280" height="960" alt="Worcester Tweekamp group photo" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block">
+ <p><button type="button" class="descBtn" data-k="P2" aria-expanded="false" aria-controls="d5">Read description</button></p>
+ <p class="desc" id="d5" data-i="vDesc5" hidden tabindex="-1">Description: eight smiling people stand close together under a tree, most of them in the club’s blue and green shirts.</p>
+</div></section>
+
 <section id="v1"><div class="in">
- <h2 data-i="hV1">Video 1: Running and swimming</h2>
- <video controls preload="metadata" playsinline poster="/media/video1.jpg" data-al="hV1" aria-label="Video 1"><source src="/media/video1.mp4" type="video/mp4"><a href="/media/video1.mp4">Video 1</a></video>
+ <h2 data-i="hV1">Race day: running and swimming</h2>
+ <video controls preload="metadata" playsinline poster="/media/video1.jpg" data-al="hV1" aria-label="Race day: running and swimming"><source src="/media/video1.mp4" type="video/mp4"><a href="/media/video1.mp4">Race day: running and swimming</a></video>
  <p><button type="button" class="descBtn" data-k="V1" aria-expanded="false" aria-controls="d1">Read description</button></p>
  <p class="desc" id="d1" data-i="vDesc1" hidden tabindex="-1">Description: athletes race in the pool and run on a grass field, many of them beside a guide. You hear the crowd cheering them on.</p>
 </div></section>
 
 <section id="v2" class="alt"><div class="in">
- <h2 data-i="hV2">Video 2: About the club</h2>
- <div class="vph"><p data-i="soon">This video is coming soon.</p></div>
+ <h2 data-i="hV2">Meet the club with Andre Burger</h2>
+ <video controls preload="metadata" playsinline poster="/media/video2.jpg" data-al="hV2" aria-label="Meet the club with Andre Burger"><source src="/media/video2.mp4" type="video/mp4"><a href="/media/video2.mp4">Video</a></video>
  <p><button type="button" class="descBtn" data-k="V2" aria-expanded="false" aria-controls="d2">Read description</button></p>
  <p class="desc" id="d2" data-i="vDesc2" hidden tabindex="-1">Description: a voice-over introduces the club while photos of training and competitions are shown. It covers who the club is for, when we run and swim, and how members grow.</p>
 </div></section>
@@ -151,8 +157,8 @@ footer{background:var(--hero);color:#e8f3f1;padding:2rem 1.25rem}footer a{color:
 </div></section>
 
 <section id="v3"><div class="in">
- <h2 data-i="hV3">Video 3: Athlete stories (example)</h2>
- <video controls preload="metadata" playsinline poster="/media/video3.jpg" data-al="hV3" aria-label="Video 3"><source src="/media/video3.mp4" type="video/mp4"><a href="/media/video3.mp4">Video 3</a></video>
+ <h2 data-i="hV3">Athletes share their stories (example)</h2>
+ <video controls preload="metadata" playsinline poster="/media/video3.jpg" data-al="hV3" aria-label="Athletes share their stories (example)"><source src="/media/video3.mp4" type="video/mp4"><a href="/media/video3.mp4">Athletes share their stories (example)</a></video>
  <p><button type="button" class="descBtn" data-k="V3" aria-expanded="false" aria-controls="d3">Read description</button></p>
  <p class="desc" id="d3" data-i="vDesc3" hidden tabindex="-1">Description: an example with AI actors, not real athletes. Pieter and Anele speak on camera. Johan, Marietjie and Willem’s words are read aloud and shown on screen. They share how running and swimming changed them.</p>
 </div></section>
@@ -163,8 +169,8 @@ footer{background:var(--hero);color:#e8f3f1;padding:2rem 1.25rem}footer a{color:
 </div></section>
 
 <section id="v4"><div class="in">
- <h2 data-i="hV4">Video 4: Guide stories (example)</h2>
- <video controls preload="metadata" playsinline poster="/media/video4.jpg" data-al="hV4" aria-label="Video 4"><source src="/media/video4.mp4" type="video/mp4"><a href="/media/video4.mp4">Video 4</a></video>
+ <h2 data-i="hV4">Guides share their stories (example)</h2>
+ <video controls preload="metadata" playsinline poster="/media/video4.jpg" data-al="hV4" aria-label="Guides share their stories (example)"><source src="/media/video4.mp4" type="video/mp4"><a href="/media/video4.mp4">Guides share their stories (example)</a></video>
  <p><button type="button" class="descBtn" data-k="V4" aria-expanded="false" aria-controls="d4">Read description</button></p>
  <p class="desc" id="d4" data-i="vDesc4" hidden tabindex="-1">Description: an example with computer voices, not real guides. Annelie, Deon, Michael and Susan’s words are read aloud and shown over blurred running scenes. They share what guiding a blind runner taught them.</p>
 </div></section>
@@ -174,29 +180,17 @@ footer{background:var(--hero);color:#e8f3f1;padding:2rem 1.25rem}footer a{color:
 
 <footer role="contentinfo"><div class="in">
  <p>© 2026 JC Arendse. All rights reserved. Website designed and created by JC Arendse for Worcester Tweekamp. / Webwerf ontwerp en geskep deur JC Arendse vir Worcester Tweekamp.</p>
- <p><a href="#copyright">Copyright / Kopiereg</a> · <a href="#privacy">Privacy / Privaatheid</a> · <a href="#terms">Terms / Voorwaardes</a></p>
- <div id="copyright" class="cols">
-  <div lang="en"><h3 style="color:inherit">Copyright notice</h3><p>The design, layout, text, code, graphics, videos, photographs and quizzes on this website belong to JC Arendse or are used with permission. They are protected by the Copyright Act 98 of 1978 of South Africa and international copyright law. Nothing on this website may be copied, scraped, republished, sold or used on any other website or in any other medium without prior written permission. Unauthorised use may lead to legal action. To ask permission: templetreatments25@gmail.com</p></div>
-  <div lang="af"><h3 style="color:inherit">Kopiereg-kennisgewing</h3><p>Die ontwerp, uitleg, teks, kode, grafika, video’s, foto’s en vasvrae op hierdie webwerf behoort aan JC Arendse of word met toestemming gebruik. Dit word beskerm deur die Kopieregwet 98 van 1978 van Suid-Afrika en internasionale kopieregwetgewing. Niks op hierdie webwerf mag sonder vooraf geskrewe toestemming gekopieer, herpubliseer, verkoop of op enige ander webwerf of in enige ander medium gebruik word nie. Ongemagtigde gebruik kan tot regsaksie lei. Vir toestemming: templetreatments25@gmail.com</p></div>
- </div>
- <div id="terms" class="cols">
-  <div lang="en"><h3 style="color:inherit">Terms of use</h3><p>By using this website you accept these terms. The site gives information about Worcester Tweekamp and lets you take a short quiz and apply to join or volunteer. Everyone who applies is welcome, whatever their score. You may view the site for personal, non-commercial use only. You may not copy, clone, scrape or republish it, remove its notices, or try to disrupt it. Practice days, times and venue can change, so please confirm with the club. Running and swimming carry physical risk and nothing on this site is medical advice. Take part at your own risk, subject to your rights under South African law. To the extent the law allows, the owner is not liable for loss from using this site or from links to other websites. We may update these terms at any time. South African law applies.</p></div>
-  <div lang="af"><h3 style="color:inherit">Gebruiksvoorwaardes</h3><p>Deur hierdie webwerf te gebruik aanvaar jy hierdie voorwaardes. Die webwerf gee inligting oor Worcester Tweekamp en laat jou toe om ’n kort vasvra te doen en aansoek te doen om aan te sluit of as vrywilliger te help. Almal wat aansoek doen is welkom, ongeag hul telling. Jy mag die webwerf net vir persoonlike, nie-kommersiële gebruik besigtig. Jy mag dit nie kopieer, kloon, afskraap of herpubliseer nie, kennisgewings verwyder nie, of probeer ontwrig nie. Oefendae, tye en die plek kan verander, bevestig dus asseblief by die klub. Hardloop en swem hou fisiese risiko in en niks op hierdie webwerf is mediese advies nie. Deelname is op eie risiko, onderhewig aan jou regte onder Suid-Afrikaanse reg. Sover die wet toelaat, is die eienaar nie aanspreeklik vir verlies uit die gebruik van hierdie webwerf of skakels na ander webwerwe nie. Ons kan hierdie voorwaardes enige tyd opdateer. Suid-Afrikaanse reg is van toepassing.</p></div>
- </div>
- <div id="privacy" class="cols">
-  <div lang="en"><h3 style="color:inherit">Privacy policy</h3><p>Responsible party: JC Arendse for Worcester Tweekamp, Worcester, Western Cape. We handle personal information under the Protection of Personal Information Act 4 of 2013 (POPIA). We collect only what you give us when you complete a quiz or apply: your name, contact details, quiz answers and score. We use it to reply to you, to match you with running or swimming or with volunteering, and to keep you safe. We never sell it. It is sent to the club mailbox through Formspree, an online form service that may process data outside South Africa, and is shared only with club leaders who need it. We keep it only as long as needed and then delete it. You may ask to see, correct or delete your information, or withdraw your consent, by emailing templetreatments25@gmail.com, and you may complain to the Information Regulator (inforeg.org.za). If the applicant is under 18, a parent or guardian must give consent. Your application is also stored in a password-protected club database hosted by Railway in the Netherlands. We also count, without names, how far unfinished quizzes get. This site does not use advertising cookies. Background music in the quizzes can be paused or muted at any time.</p></div>
-  <div lang="af"><h3 style="color:inherit">Privaatheidsbeleid</h3><p>Verantwoordelike party: JC Arendse vir Worcester Tweekamp, Worcester, Wes-Kaap. Ons hanteer persoonlike inligting ooreenkomstig die Wet op die Beskerming van Persoonlike Inligting 4 van 2013 (POPIA). Ons versamel net wat jy ons gee wanneer jy ’n vasvra voltooi of aansoek doen: jou naam, kontakbesonderhede, vasvra-antwoorde en telling. Ons gebruik dit om jou te antwoord, jou by hardloop, swem of vrywilligwerk in te deel, en om jou veilig te hou. Ons verkoop dit nooit. Dit word deur Formspree, ’n aanlyn vormdiens wat data buite Suid-Afrika kan verwerk, na die klub se e-pos gestuur en slegs met klubleiers gedeel wat dit nodig het. Ons hou dit net so lank as wat nodig is en vee dit dan uit. Jy kan versoek om jou inligting te sien, reg te stel of uit te vee, of jou toestemming terug te trek, by templetreatments25@gmail.com, en jy kan by die Inligtingsreguleerder (inforeg.org.za) kla. As die aansoeker onder 18 is, moet ’n ouer of voog toestemming gee. Hierdie webwerf gebruik nie advertensiekoekies nie. Agtergrondmusiek in die vasvrae kan enige tyd gestaak of gedemp word. Jou aansoek word ook in ’n klubdatabasis met ’n wagwoord by Railway in Nederland gestoor. Ons tel ook, sonder name, hoe ver onvoltooide vasvrae vorder.</p></div>
- </div>
+ <p><a href="/copyright">Copyright / Kopiereg</a> · <a href="/privacy">Privacy / Privaatheid</a> · <a href="/terms">Terms / Voorwaardes</a></p>
  <p class="mini">Last updated / Laas opgedateer: 26 December 2026</p>
 </div></footer>
 
 <script>
 const T={
-en:{nAbout:"About",nJoin:"Join the club",nVol:"Volunteer guide",hQ1:"For athletes with a disability: join the club",hQ2:"For volunteers: become a guide runner",snd:"Sound cues",h1:"Sport is for everyone",sub:"Worcester Tweekamp gives people living with disabilities a place to run, swim and belong.",cta:"Join the club",hPhoto:"Welcome to Worcester Tweekamp",hV1:"Video 1: Running and swimming",hV2:"Video 2: About the club",hAbout:"About Worcester Tweekamp",soon:"This video is coming soon.",dRead:"Read description",dHide:"Hide description",nV:"video",nP:"photo",vDesc0:"Description: a blue and green banner with the club’s message, Sport is for everyone, and a button to join the club.",hV3:"Video 3: Athlete stories (example)",hV4:"Video 4: Guide stories (example)",
+en:{nAbout:"About",nJoin:"Join the club",nVol:"Volunteer guide",hQ1:"For athletes with a disability: join the club",hQ2:"For volunteers: become a guide runner",snd:"Sound cues",h1:"Sport is for everyone",sub:"Worcester Tweekamp gives people living with disabilities a place to run, swim and belong.",cta:"Join the club",hPhoto:"Welcome to Worcester Tweekamp",hV1:"Race day: running and swimming",hV2:"Meet the club with Andre Burger",hAbout:"About Worcester Tweekamp",soon:"This video is coming soon.",dRead:"Read description",dHide:"Hide description",nV:"video",nP:"photo",vDesc0:"Description: the club logo. A runner and a swimmer in front of blue mountains, vineyards and a white church, above the words Worcester Tweekamp Club: Run, Swim, Belong.",vDesc5:"Description: eight smiling people stand close together under a tree, most of them in the club’s blue and green shirts.",hClub:"Our club",hV3:"Athletes share their stories (example)",hV4:"Guides share their stories (example)",
 vDesc1:"Description: athletes race in the pool and run on a grass field, many of them beside a guide. You hear the crowd cheering them on.",vDesc2:"Description: a voice-over introduces the club while photos of training and competitions are shown. It covers who the club is for, when we run and swim, and how members grow.",vDesc3:"Description: an example with AI actors, not real athletes. Pieter and Anele speak on camera. Johan, Marietjie and Willem’s words are read aloud and shown on screen. They share how running and swimming changed them.",vDesc4:"Description: an example with computer voices, not real guides. Annelie, Deon, Michael and Susan’s words are read aloud and shown over blurred running scenes. They share what guiding a blind runner taught them.",
 
 mT:"Background music",mP:"A music track will play softly in the background while you answer the questions. You can pause, mute or stop it at any time, and the quiz works without it.",mNo:"Continue without music",mYes:"Continue with music"},
-af:{nAbout:"Oor ons",nJoin:"Sluit aan",nVol:"Vrywillige gids",hQ1:"Vir atlete met ’n gestremdheid: sluit by die klub aan",hQ2:"Vir vrywilligers: word ’n gidshardloper",snd:"Klankaanwysers",h1:"Sport is vir almal",sub:"Worcester Tweekamp gee mense met gestremdhede ’n plek om te hardloop, swem en behoort.",cta:"Sluit by die klub aan",hPhoto:"Welkom by Worcester Tweekamp",hV1:"Video 1: Hardloop en swem",hV2:"Video 2: Oor die klub",hAbout:"Oor Worcester Tweekamp",soon:"Hierdie video kom binnekort.",dRead:"Lees beskrywing",dHide:"Versteek beskrywing",nV:"video",nP:"foto",vDesc0:"Beskrywing: ’n blou en groen banier met die klub se boodskap, Sport is vir almal, en ’n knoppie om by die klub aan te sluit.",hV3:"Video 3: Atlete vertel (voorbeeld)",hV4:"Video 4: Gidse vertel (voorbeeld)",
+af:{nAbout:"Oor ons",nJoin:"Sluit aan",nVol:"Vrywillige gids",hQ1:"Vir atlete met ’n gestremdheid: sluit by die klub aan",hQ2:"Vir vrywilligers: word ’n gidshardloper",snd:"Klankaanwysers",h1:"Sport is vir almal",sub:"Worcester Tweekamp gee mense met gestremdhede ’n plek om te hardloop, swem en behoort.",cta:"Sluit by die klub aan",hPhoto:"Welkom by Worcester Tweekamp",hV1:"Kompetisiedag: hardloop en swem",hV2:"Ontmoet die klub saam met Andre Burger",hAbout:"Oor Worcester Tweekamp",soon:"Hierdie video kom binnekort.",dRead:"Lees beskrywing",dHide:"Versteek beskrywing",nV:"video",nP:"foto",vDesc0:"Beskrywing: die klublogo. ’n Hardloper en ’n swemmer voor blou berge, wingerde en ’n wit kerk, bo die woorde Worcester Tweekamp Klub: Run, Swim, Belong.",vDesc5:"Beskrywing: agt mense staan glimlaggend styf teen mekaar onder ’n boom, die meeste in die klub se blou en groen hemde.",hClub:"Ons klub",hV3:"Atlete deel hul stories (voorbeeld)",hV4:"Gidse deel hul stories (voorbeeld)",
 vDesc1:"Beskrywing: atlete jaag in die swembad en hardloop op ’n grasveld, baie van hulle langs ’n gids. Jy hoor hoe die skare hulle aanmoedig.",vDesc2:"Beskrywing: ’n stem stel die klub bekend terwyl foto’s van oefening en kompetisies wys. Dit vertel vir wie die klub is, wanneer ons hardloop en swem, en hoe lede groei.",vDesc3:"Beskrywing: ’n voorbeeld met KI-akteurs, nie regte atlete nie. Pieter en Anele praat voor die kamera. Johan, Marietjie en Willem se woorde word voorgelees en op die skerm gewys. Hulle vertel hoe hardloop en swem hulle verander het.",vDesc4:"Beskrywing: ’n voorbeeld met rekenaarstemme, nie regte gidse nie. Annelie, Deon, Michael en Susan se woorde word voorgelees en oor dowwe hardlooptonele gewys. Hulle vertel wat hulle by ’n blinde hardloper geleer het.",
 
 mT:"Agtergrondmusiek",mP:"’n Musieksnit speel saggies op die agtergrond terwyl jy die vrae beantwoord. Jy kan dit enige tyd onderbreek, demp of stop, en die vasvra werk sonder dit.",mNo:"Gaan voort sonder musiek",mYes:"Gaan voort met musiek"}};

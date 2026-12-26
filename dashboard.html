@@ -11,6 +11,7 @@ ul.n{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1.5rem}.n b{displ
 details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;margin:.5rem 0}summary{cursor:pointer;font-weight:700}
 button{font:inherit;padding:.6rem 1rem;border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:8px;margin:0 .5rem .5rem 0}
 :focus-visible{outline:4px solid var(--sun)}pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+.wa{display:inline-block;padding:.6rem 1rem;border:2px solid var(--blue);border-radius:8px;color:var(--blue);font-weight:700}
 </style></head><body><header><h1>Worcester Tweekamp club dashboard</h1><div id="note">Run. Swim. Belong.</div></header>
 <main><h2>Totals</h2><ul class="n" id="totals"></ul><h2>Participants</h2><div id="people">Loading…</div>
 <h2>Email list</h2><button id="copy">Copy email addresses</button><button id="csv">Download list</button><p id="msg" role="status"></p><pre id="list"></pre>
@@ -21,7 +22,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 function show(rows){
  const done=rows.filter(r=>r.done),open=rows.filter(r=>!r.done&&Date.now()-new Date(r.updated)>18e5);
  $("totals").innerHTML=[["athlete quizzes completed",done.filter(r=>r.quiz==="q1").length],["volunteer quizzes completed",done.filter(r=>r.quiz==="q2").length],["quizzes not submitted",open.length]].map(x=>`<li><b>${x[1]}</b>${x[0]}</li>`).join("");
- $("people").innerHTML=done.map(r=>`<details><summary>${esc(r.first)} ${esc(r.last)}, ${NAME[r.quiz]}, ${r.score} out of 10</summary><p>${esc(r.email)}, ${esc(r.phone)}<br>${new Date(r.updated).toLocaleDateString("en-ZA")}, ${r.lang==="af"?"Afrikaans":"English"}. Email ${r.emailed?"sent":"not sent"}.</p><ul>${Object.entries(r.answers||{}).filter(a=>a[1]&&!/name|mail|phone|mobile/i.test(a[0])).map(a=>`<li>${esc(a[0])} <b>${esc(a[1])}</b></li>`).join("")}</ul></details>`).join("")||"No completed quizzes yet.";
+ $("people").innerHTML=done.map(r=>`<details><summary>${esc(r.first)} ${esc(r.last)}, ${NAME[r.quiz]}, ${r.score} out of 10</summary><p>${esc(r.email)}, ${esc(r.phone)}<br>${new Date(r.updated).toLocaleDateString("en-ZA")}, ${r.lang==="af"?"Afrikaans":"English"}. Email ${r.emailed?"sent":"not sent"}.</p>${r.whatsapp?`<p><a class="wa" href="${esc(r.whatsapp)}" target="_blank" rel="noopener">Open WhatsApp message to ${esc(r.first)}</a></p>`:""}<ul>${Object.entries(r.answers||{}).filter(a=>a[1]&&!/name|mail|phone|mobile/i.test(a[0])).map(a=>`<li>${esc(a[0])} <b>${esc(a[1])}</b></li>`).join("")}</ul></details>`).join("")||"No completed quizzes yet.";
  const mails=[...new Set(done.map(r=>r.email.toLowerCase()))];
  $("list").textContent=mails.join("\n");
  $("copy").onclick=()=>navigator.clipboard.writeText(mails.join(", ")).then(()=>$("msg").textContent="Copied.",()=>$("msg").textContent="Could not copy. Select the list below.");
