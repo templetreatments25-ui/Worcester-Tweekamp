@@ -38,9 +38,9 @@ button,.btn{font:inherit;cursor:pointer;min-height:44px;min-width:44px;border-ra
 button:active,.btn:active{transform:scale(.97)}
 .bar button{color:#fff;border-color:rgba(255,255,255,.7)}
 .bar button[aria-pressed="true"]{background:#fff;color:var(--hero)}
-button.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
-:root[data-theme="dark"] button.primary,:root:not([data-theme="light"]) button.primary{color:#06242f}
-@media(prefers-color-scheme:light){button.primary{color:#fff}}
+button.primary{background:var(--green-d);border-color:var(--green-d);color:#fff;font-weight:700}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button.primary{background:var(--green);border-color:var(--green);color:#06242f}}
+:root[data-theme="dark"] button.primary{background:var(--green);border-color:var(--green);color:#06242f}
 button[disabled]{opacity:.5;cursor:not-allowed}
 .hero{background:var(--hero);color:#fff;padding:0}
 .hero figure{margin:0;position:relative;min-height:calc(100svh - 64px);min-height:max(520px,calc(100svh - 64px));display:flex;align-items:flex-end;background:var(--hero);overflow:hidden}
