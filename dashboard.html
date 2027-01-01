@@ -1,13 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><title>Worcester Tweekamp club dashboard</title>
 <meta name="claude:search" content="Private club dashboard for Worcester Tweekamp. It shows who to follow up first, follow-up stages, quiz completions, an email list, where visitors came from and unfinished quizzes.">
 <style>
-:root{--bg:#f3f8f7;--ink:#0f2a33;--mute:#44606a;--card:#fff;--line:#c9dcd9;--blue:#0b5cad;--green:#1f8a4c;--hero:#0b3d5c;--skel:#dfeae8}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1c22;--ink:#e8f3f1;--mute:#a9c3c2;--card:#132a32;--line:#2a4650;--blue:#9bcbf7;--green:#5fd08f;--hero:#06242f;--skel:#1d3841}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0c1c22;--ink:#e8f3f1;--mute:#a9c3c2;--card:#132a32;--line:#2a4650;--blue:#9bcbf7;--green:#5fd08f;--hero:#06242f;--skel:#1d3841}
+@font-face{font-family:Archivo;src:url(/media/archivo.woff2) format("woff2");font-weight:500 900;font-stretch:100% 125%}
+@font-face{font-family:Atkinson;src:url(/media/atkinson.woff2) format("woff2");font-weight:200 800}
+:root{--bg:#eef3f7;--ink:#0a1830;--mute:#4a5a70;--card:#fff;--line:#cfd9e3;--blue:#0a4fae;--green:#1f7a35;--hero:#0a1830;--skel:#dbe4ec}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1626;--ink:#eef3f9;--mute:#a9b8cb;--card:#14233c;--line:#2b3c57;--blue:#9cc6ff;--green:#7fd99a;--hero:#070f1d;--skel:#1b2c48}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 "Segoe UI",system-ui,sans-serif}
-h1,h2,h3{font-family:"Trebuchet MS","Segoe UI",sans-serif;line-height:1.15;letter-spacing:-.01em}
-header{background:var(--hero);color:#fff;padding:1.25rem 1rem}h1{margin:0;font-size:1.6rem}header p{margin:.25rem 0 0;color:#cfe3e1}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Atkinson,system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;font-stretch:112%;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+header{background:var(--hero);color:#fff;padding:1.25rem 1rem}h1{margin:0;font-size:1.6rem}header p{margin:.25rem 0 0;color:#c3cfdf}
 main{max-width:56rem;margin:auto;padding:1rem 1rem 3rem}h2{font-size:1.4rem;margin:2rem 0 .75rem}h3{font-size:1.1rem;margin:1.25rem 0 .5rem}
 .mini{font-size:.92rem;color:var(--mute)}
 ul.n{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem}
@@ -21,7 +22,7 @@ button,select,.wa{font:inherit;min-height:44px;padding:.5rem 1rem;border:2px sol
 button:active{transform:scale(.97)}
 select{background:var(--card);color:var(--ink);border-color:var(--line);max-width:100%}
 .wa{display:inline-flex;align-items:center;text-decoration:none;font-weight:700}
-:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}
+:focus-visible{outline:3px solid #ffc02e;outline-offset:2px}
 pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
 .row{margin:.5rem 0}.row label{display:block;font-weight:600;margin-bottom:.25rem}
 .sk{height:3.2rem;border-radius:12px;background:var(--skel);margin:.5rem 0;animation:pulse 1.4s ease-in-out infinite}

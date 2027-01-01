@@ -6,372 +6,127 @@
 <title>Worcester Tweekamp | Running and swimming for blind and disabled athletes in Worcester</title>
 <meta name="author" content="JC Arendse">
 <meta name="copyright" content="© 2026 JC Arendse. All rights reserved.">
-<meta name="claude:search" content="Website for Worcester Tweekamp, a disabled sports club in Worcester, South Africa. Visitors read about the club in English and Afrikaans, watch four videos, and complete a join-the-club application or a volunteer guide application. Blue and green sporting look, built for screen readers and keyboard use. Also known as Tweekamp: running, swimming, exercise and fitness for blind, visually impaired and special needs people.">
+<meta name="claude:search" content="Website for Worcester Tweekamp, a disabled sports club in Worcester, South Africa. Visitors read about the club, watch four videos, and complete a join-the-club application or a volunteer guide application. Navy and sun-yellow look with real club photos, built for screen readers and keyboard use. Also known as Tweekamp: running, swimming, exercise and fitness for blind, visually impaired and special needs people.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Worcester Tweekamp is a running and swimming club for blind, visually impaired and disabled people in Worcester, Western Cape. Join as an athlete or volunteer as a guide.">
-<link rel="preload" as="image" href="/media/club.webp" fetchpriority="high">
+<meta name="theme-color" content="#0a1830">
+<link rel="icon" href="/media/icon.png" type="image/png">
+<link rel="preload" as="image" href="/media/hero1-tall.webp" media="(max-width:820px) and (orientation:portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="/media/hero1.webp" media="not all and (max-width:820px) and (orientation:portrait)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="/media/archivo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/atkinson.woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
 <link rel="canonical" href="https://worcester-tweekamp-production.up.railway.app/">
-<meta property="og:type" content="website"><meta property="og:title" content="Worcester Tweekamp: Run. Swim. Belong."><meta property="og:description" content="Running and swimming for blind, visually impaired and disabled people in Worcester, Western Cape."><meta property="og:url" content="https://worcester-tweekamp-production.up.railway.app/"><meta property="og:image" content="https://worcester-tweekamp-production.up.railway.app/media/logo.jpg"><meta property="og:locale" content="en_ZA">
+<meta property="og:type" content="website"><meta property="og:title" content="Worcester Tweekamp: Run. Swim. Belong."><meta property="og:description" content="Running and swimming for blind, visually impaired and disabled people in Worcester, Western Cape."><meta property="og:url" content="https://worcester-tweekamp-production.up.railway.app/"><meta property="og:image" content="https://worcester-tweekamp-production.up.railway.app/media/club.jpg"><meta property="og:locale" content="en_ZA">
 <meta name="keywords" content="Worcester, run, running, swimming, Innovation for the Blind, blind, visually impaired, twiakamp, tweekamp, exercise, fit, special needs swim">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsClub", "name": "Worcester Tweekamp", "alternateName": ["Tweekamp", "Twiakamp", "Worcester Twiakamp"], "url": "https://worcester-tweekamp-production.up.railway.app/", "slogan": "Run. Swim. Belong.", "description": "Running, swimming and exercise for blind, visually impaired and special needs athletes in Worcester. Started through Innovation for the Blind.", "areaServed": "Worcester, Western Cape", "address": {"@type": "PostalAddress", "addressLocality": "Worcester", "addressRegion": "Western Cape", "addressCountry": "ZA"}, "location": {"@type": "Place", "name": "Worcester Gymnasium", "address": "Worcester, Western Cape, South Africa"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "17:15", "closes": "18:15"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "17:15", "closes": "18:15"}]}</script>
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f3f8f7;--ink:#0f2a33;--mute:#44606a;--blue:#0b5cad;--blue-d:#08407a;--green:#1f8a4c;--green-d:#176b3a;--card:#fff;--line:#c9dcd9;--sun:#f2b84b;--hero:#0b3d5c}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1c22;--ink:#e8f3f1;--mute:#a9c3c2;--blue:#6db3f2;--blue-d:#9bcbf7;--green:#5fd08f;--green-d:#8fe0b0;--card:#132a32;--line:#2a4650;--hero:#06242f}}
-:root[data-theme="dark"]{--bg:#0c1c22;--ink:#e8f3f1;--mute:#a9c3c2;--blue:#6db3f2;--blue-d:#9bcbf7;--green:#5fd08f;--green-d:#8fe0b0;--card:#132a32;--line:#2a4650;--hero:#06242f}
-*,*:before,*:after{box-sizing:inherit}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 "Segoe UI",system-ui,sans-serif}
-h1,h2,h3{font-family:"Trebuchet MS","Segoe UI",sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:clamp(2.2rem,7vw,4rem);margin:0 0 .5rem}h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 1rem}h3{font-size:1.2rem;margin:1.2rem 0 .4rem;line-height:1.2}
-p{max-width:68ch}
-a{color:var(--blue-d)}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 5px var(--hero)}
-.skip{position:absolute;left:8px;top:-200px;background:var(--sun);color:#000;padding:.7rem 1rem;z-index:50;border-radius:6px}.skip:focus{top:8px}
-header.bar{position:sticky;top:0;z-index:20;background:var(--hero);color:#fff;padding:.5rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
-.bar .brand{font:700 1.15rem "Trebuchet MS",sans-serif;margin-right:auto;color:#fff;text-decoration:none}
-.bar nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem}
-.bar nav a{color:#fff;display:inline-block;padding:.7rem .7rem;min-height:44px;text-decoration:none;border-radius:8px}
-.bar nav a:hover{background:rgba(255,255,255,.16)}
-.tools{display:flex;gap:.4rem}
-button,.btn{font:inherit;cursor:pointer;min-height:44px;min-width:44px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--blue-d);padding:.55rem 1rem;transition:transform .12s}
-button:active,.btn:active{transform:scale(.97)}
-.bar button{color:#fff;border-color:rgba(255,255,255,.7)}
-.bar button[aria-pressed="true"]{background:#fff;color:var(--hero)}
-button.primary{background:var(--green-d);border-color:var(--green-d);color:#fff;font-weight:700}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button.primary{background:var(--green);border-color:var(--green);color:#06242f}}
-:root[data-theme="dark"] button.primary{background:var(--green);border-color:var(--green);color:#06242f}
-button[disabled]{opacity:.5;cursor:not-allowed}
-.hero{background:var(--hero);color:#fff;padding:0}
-.hero figure{margin:0;position:relative;min-height:calc(100svh - 64px);min-height:max(520px,calc(100svh - 64px));display:flex;align-items:flex-end;background:var(--hero);overflow:hidden}
-.hero .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:0;border-radius:0}
-.hero .slide:first-child{opacity:1}
-@media(prefers-reduced-motion:no-preference){.hero .slide{animation:fade 14s ease-in-out infinite}.hero .slide:nth-child(1){animation-delay:-.8s}.hero .slide:nth-child(2){animation-delay:6.2s}}
-@keyframes fade{0%{opacity:0;transform:scale(1)}6%{opacity:1}50%{opacity:1}56%{opacity:0}100%{opacity:0;transform:scale(1.08)}}
-
-.hero .txt{position:relative;padding:5rem 1.25rem 2rem;max-width:960px;margin:0 auto;width:100%}
-.hero figure:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,36,47,.92) 0%,rgba(6,36,47,.55) 45%,rgba(6,36,47,.15) 100%);pointer-events:none}
-.hero .txt{z-index:1}
-.hero .txt p{font-size:1.2rem;color:#e8f3f1}
-.hero .txt h1{text-shadow:0 2px 12px rgba(0,0,0,.55)}.hero .txt p{text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.run{display:inline-block;animation:run 14s linear infinite;white-space:nowrap}
-.marq{overflow:hidden;background:var(--green-d);color:#fff;padding:.6rem 0;font-weight:600}
-@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-section{padding:3rem 1.25rem}.in{max-width:960px;margin:0 auto}
-.alt{background:var(--card);border-block:1px solid var(--line)}
-video{width:100%;border-radius:14px;background:#0b3d5c;aspect-ratio:16/9}
-.vph{aspect-ratio:16/9;border-radius:14px;background:var(--hero);display:grid;place-items:center;color:#fff;text-align:center;padding:1rem}
-.cols{display:grid;gap:1.5rem;grid-template-columns:1fr 1fr}
-@media(max-width:700px){.cols{grid-template-columns:1fr}}
-.cols>div{padding:1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
-.quiz{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:1.25rem;margin-top:1rem}
-.prog{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:.5rem 0 1rem}.prog i{display:block;height:100%;background:var(--green);transition:width .3s ease-out}
-fieldset{border:0;margin:0;padding:0}legend{font:700 1.3rem "Trebuchet MS",sans-serif;margin-bottom:.8rem;padding:0}
-label.opt{display:flex;gap:.7rem;align-items:center;padding:.75rem .9rem;border:2px solid var(--line);border-radius:12px;margin:.45rem 0;min-height:48px;cursor:pointer}
-label.opt:has(input:checked){border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
-label.opt input{width:22px;height:22px;accent-color:var(--green)}
-.opts2{display:grid;grid-template-columns:1fr 1fr;gap:0 .6rem}
-@media(max-width:520px){.quiz{padding:.9rem}label.opt{padding:.5rem .65rem;margin:.3rem 0;min-height:44px;gap:.5rem;font-size:.98rem;line-height:1.25}legend,label[id$="l"]{font-size:1.15rem!important}.opts2 .opt input{width:20px;height:20px;flex:none}}
-input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;font:inherit;padding:.8rem;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.err{color:#b3261e;font-weight:600;margin:.5rem 0}
-:root[data-theme="dark"] .err{color:#ff8a80}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#ff8a80}}
-.nav2{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
-dl.rev{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:.4rem 1rem}dl.rev dt{font-weight:700}dl.rev dd{margin:0;overflow-wrap:anywhere}
-dialog{border:0;border-radius:16px;max-width:460px;padding:1.5rem;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.7)}
-.live{position:absolute;left:-9999px}
-.mini{font-size:.9rem;color:var(--mute)}
-.desc{font-size:1.05rem;color:var(--ink);margin:.6rem 0 0;padding:.8rem 1rem;border-left:4px solid var(--green);background:var(--card);border-radius:8px;text-align:left}.desc[hidden]{display:none}
-.descBtn{margin-top:.5rem}.hero .descBtn{color:#fff;border-color:#fff}.hero .txt p.desc{color:var(--ink)}
-.ctl{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
-.ctas{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 0}.ctas .btn,.hero .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;min-height:48px;padding:.7rem 1.3rem}
-.btn.go{background:var(--green-d);border-color:var(--green-d);color:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.go{background:var(--green);border-color:var(--green);color:#06242f}}
-:root[data-theme="dark"] .btn.go{background:var(--green);border-color:var(--green);color:#06242f}
-@media(max-width:600px){header.bar{position:static}.hero figure{min-height:max(480px,calc(100svh - 190px))}.hero .txt{padding-top:3rem}#logo{width:min(150px,40vw)!important;margin-bottom:.75rem!important}}
-.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease-out,transform .5s ease-out}.rv.on{opacity:1;transform:none}
-.nav2{position:sticky;bottom:0;background:var(--card);padding:.75rem 0 .5rem;margin-top:.8rem}.nav2:before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px;background:linear-gradient(0deg,var(--card),transparent);pointer-events:none}.nav2 .primary{flex:1 1 40%}
-footer{background:var(--hero);color:#e8f3f1;padding:2rem 1.25rem}footer a{color:#bfe3ff}footer .mini{color:#e8f3f1}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content / Slaan oor na hoofinhoud</a>
-<div class="live" id="status" role="status" aria-live="polite"></div>
-<div class="live" id="alert" role="alert"></div>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="sr" id="status" role="status" aria-live="polite"></div>
 
-<header class="bar">
- <a class="brand" href="#top" id="brand">Worcester Tweekamp – Innovation for the Blind</a>
- <nav aria-label="Main / Hoofnavigasie"><ul>
-  <li><a href="#about" data-i="nAbout">About</a></li>
-  <li><a href="#join" data-i="nJoin">Join the club</a></li>
-  <li><a href="#volunteer" data-i="nVol">Volunteer guide</a></li>
- </ul></nav>
- <div class="tools">
-  <button id="bEN" aria-pressed="true" lang="en">English</button>
-  <button id="bAF" aria-pressed="false" lang="af">Afrikaans</button>
-  <button id="bSnd" aria-pressed="false" data-i="snd">Sound cues: off</button>
- </div>
+<header class="top" id="bar">
+ <a class="brand" href="#top"><img src="/media/mark.webp" width="214" height="141" alt="">Worcester<br>Tweekamp</a>
+ <nav aria-label="Main"><a href="#raceday">Race day</a><a href="#training">Training</a><a href="#about">Our story</a></nav>
+ <button class="btn main" type="button" data-apply="q1">Join the club</button>
 </header>
 
 <main id="main" tabindex="-1">
 <div class="hero" id="top">
- <figure>
-  <img class="slide" src="/media/club.webp" width="1280" height="960" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
-  <img class="slide" src="/media/video1.webp" width="1280" height="720" alt="" aria-hidden="true" loading="lazy" decoding="async">
-  <div class="txt" style="text-align:center">
-   <img id="logo" src="/media/logo.webp" width="600" height="659" alt="Worcester Tweekamp club logo: Run, Swim, Belong" style="width:min(220px,48vw);height:auto;margin:0 auto 1rem;display:block;border-radius:18px;background:#fff">
-   <h1 data-i="h1">Run. Swim. Belong.</h1>
-   <p data-i="sub">Worcester Tweekamp gives people living with disabilities a place to run, swim and belong.</p>
-   <p class="ctas" style="justify-content:center"><a class="btn go" href="#join" data-i="cta">Join the club</a><a class="btn" href="#volunteer" style="color:#fff;border-color:#fff" data-i="cta2">Become a guide runner</a></p>
-   <p><button type="button" class="descBtn" data-k="P" aria-expanded="false" aria-controls="d0">Read description</button></p>
-   <p class="desc" id="d0" data-i="vDesc0" hidden tabindex="-1">Description: the club logo. A runner and a swimmer in front of blue mountains, vineyards and a white church, above the words Worcester Tweekamp Club: Run, Swim, Belong.</p>
-  </div>
- </figure>
- <h2 class="live" data-i="hPhoto">Welcome to Worcester Tweekamp</h2>
-</div>
-<div class="marq" aria-hidden="true"><span class="run">Running · Swimming · Teamwork · Friendship · Inclusion · Boland Tweekamp · Running · Swimming · Teamwork · Friendship · Inclusion · Boland Tweekamp ·&nbsp;</span></div>
-
-<section id="club" class="alt"><div class="in">
- <h2 data-i="hClub">Our club</h2>
- <img src="/media/club.webp" width="1280" height="960" alt="Worcester Tweekamp group photo" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;display:block">
- <p><button type="button" class="descBtn" data-k="P2" aria-expanded="false" aria-controls="d5">Read description</button></p>
- <p class="desc" id="d5" data-i="vDesc5" hidden tabindex="-1">Description: eight smiling people stand close together under a tree, most of them in the club’s blue and green shirts.</p>
-</div></section>
-
-<section id="v1"><div class="in">
- <h2 data-i="hV1">Race day: running and swimming</h2>
- <video controls preload="metadata" playsinline poster="/media/video1.webp" data-al="hV1" aria-label="Race day: running and swimming"><source src="/media/video1.mp4" type="video/mp4"><a href="/media/video1.mp4">Race day: running and swimming</a></video>
- <p><button type="button" class="descBtn" data-k="V1" aria-expanded="false" aria-controls="d1">Read description</button></p>
- <p class="desc" id="d1" data-i="vDesc1" hidden tabindex="-1">Description: athletes race in the pool and run on a grass field, many of them beside a guide. You hear the crowd cheering them on.</p>
-</div></section>
-
-<section id="v2" class="alt"><div class="in">
- <h2 data-i="hV2">Meet the club with Andre Burger</h2>
- <video controls preload="metadata" playsinline poster="/media/video2.webp" data-al="hV2" aria-label="Meet the club with Andre Burger"><source src="/media/video2.mp4" type="video/mp4"><a href="/media/video2.mp4">Video</a></video>
- <p><button type="button" class="descBtn" data-k="V2" aria-expanded="false" aria-controls="d2">Read description</button></p>
- <p class="desc" id="d2" data-i="vDesc2" hidden tabindex="-1">Description: a voice-over introduces the club while photos of training and competitions are shown. It covers who the club is for, when we run and swim, and how members grow.</p>
-</div></section>
-
-<section id="about"><div class="in">
- <h2 data-i="hAbout">About Worcester Tweekamp</h2>
- <div class="cols">
-  <div lang="en">
-   <p>Worcester Tweekamp has been going for about four years. We started through Innovation for the Blind to give people living with disabilities real chances to play sport.</p>
-   <p>We help people become active, build their skills, grow in confidence and gain independence. Training brings the community closer, and our athletes learn teamwork, friendship, inclusion and mutual support.</p>
-   <p>Our athletes can also take part in Boland Tweekamp competitions. Whether you want to be an athlete, a volunteer guide or a supporter, there is a place for you with us.</p>
-   <p>We offer running, swimming and exercise for blind and visually impaired people and for people with other special needs, so that everyone can stay fit and active.</p></div>
-  <div lang="af">
-   <p>Worcester Tweekamp bestaan al ongeveer vier jaar. Ons het deur Innovation for the Blind begin om mense met gestremdhede ware kanse te gee om sport te beoefen.</p>
-   <p>Ons help mense om aktief te raak, hul vaardighede te ontwikkel, selfvertroue op te bou en onafhanklikheid te kry. Oefening bring die gemeenskap nader aan mekaar, en ons atlete leer spanwerk, vriendskap, insluiting en wedersydse ondersteuning.</p>
-   <p>Ons atlete kan ook aan Boland Tweekamp-kompetisies deelneem. Of jy ’n atleet, ’n vrywillige gids of ’n ondersteuner wil wees, daar is ’n plek vir jou by ons.</p>
-   <p>Ons bied hardloop, swem en oefening vir blinde en visueel gestremde mense en vir mense met ander spesiale behoeftes, sodat almal fiks en aktief kan bly.</p></div>
+ <div id="slides" aria-hidden="true"><picture class="slide"><source media="(max-width:820px) and (orientation:portrait)" srcset="/media/hero1-tall.webp"><img src="/media/hero1.webp" alt="" width="1280" height="664" fetchpriority="high"></picture><picture class="slide"><source media="(max-width:820px) and (orientation:portrait)" srcset="/media/hero2-tall.webp"><img src="/media/hero2.webp" alt="" width="1280" height="664" loading="lazy" decoding="async"></picture><picture class="slide"><source media="(max-width:820px) and (orientation:portrait)" srcset="/media/hero3-tall.webp"><img src="/media/hero3.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture></div>
+ <div class="in">
+  <h1><span><b>Run.</b></span> <span><b>Swim.</b></span> <span><b>Belong.</b></span></h1>
+  <p>A sports club in Worcester for people living with disabilities, and for those who run beside them.</p>
+  <div class="acts"><button class="btn main" type="button" data-apply="q1">Join the club <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn line" type="button" data-apply="q2">Become a guide</button></div>
  </div>
-<p class="ctas"><a class="btn go" href="#join" data-i="cta">Join the club</a><a class="btn" href="#volunteer" data-i="cta2">Become a guide runner</a></p>
-</div></section>
+ <button class="btn pause" id="pause" type="button" aria-label="Pause the background photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+</div>
 
-<section id="join" class="alt"><div class="in">
- <h2 data-i="hQ1">For athletes with a disability: join the club</h2>
- <div id="q1"></div>
-</div></section>
+<section id="ways">
+ <h2>Two ways in.</h2>
+ <div class="ways">
+  <article class="way" id="join">
+   <div class="ph"><img src="/media/athlete.webp" width="850" height="664" alt="An athlete in a club vest and a guide walk side by side down a grass track." loading="lazy" decoding="async"></div>
+   <h3>Come as an athlete</h3>
+   <p>For blind and visually impaired people, and people with other special needs. Everyone who applies is welcome, so come just as you are.</p>
+   <button class="btn main" type="button" data-apply="q1">Join the club</button>
+  </article>
+  <article class="way" id="volunteer">
+   <div class="ph"><img src="/media/g-four.webp" width="960" height="498" alt="Four smiling club members with their arms around each other on a sports field. One holds a guide cord." loading="lazy" decoding="async"></div>
+   <h3>Come as a guide</h3>
+   <p>Run beside an athlete so they can race safely and with confidence. You don’t need to have guided before.</p>
+   <button class="btn line" type="button" data-apply="q2">Become a guide</button>
+  </article>
+ </div>
+ <p class="unsure"><strong>Not sure which one?</strong> If you would like support to run or swim, come as an athlete. If you would like to give that support, come as a guide.</p>
+</section>
 
-<section id="v3"><div class="in">
- <h2 data-i="hV3">Athletes share their stories (example)</h2>
- <video controls preload="metadata" playsinline poster="/media/video3.webp" data-al="hV3" aria-label="Athletes share their stories (example)"><source src="/media/video3.mp4" type="video/mp4"><a href="/media/video3.mp4">Athletes share their stories (example)</a></video>
- <p><button type="button" class="descBtn" data-k="V3" aria-expanded="false" aria-controls="d3">Read description</button></p>
- <p class="desc" id="d3" data-i="vDesc3" hidden tabindex="-1">Description: an example with AI actors, not real athletes. Pieter and Anele speak on camera. Johan, Marietjie and Willem’s words are read aloud and shown on screen. They share how running and swimming changed them.</p>
-</div></section>
+<section class="dark" id="raceday">
+ <h2>See a race day.</h2>
+ <div class="film" data-film><video preload="none" playsinline poster="/media/video1.webp" aria-label="Race day: running and swimming"><source src="/media/video1.mp4" type="video/mp4"><a href="/media/video1.mp4">Race day: running and swimming</a></video><button class="play" type="button" aria-label="Play video: Race day: running and swimming"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg></i></button></div>
+ <details class="say"><summary>Read what happens in this video</summary><p>Athletes race in the pool and run on a grass field, many of them beside a guide. You hear the crowd cheering them on.</p></details>
+ <div class="railhead"><h3>Around the club</h3><div class="railbtns"><button class="btn line" type="button" id="prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn line" type="button" id="next" aria-label="More photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+ <ul class="rail" id="rail" tabindex="0" aria-label="Club photos, scrolls sideways">
+<li><div class="ph"><img src="/media/g-coach.webp" width="450" height="590" alt="A coach leans over the pool edge to guide a swimmer in a club cap to the wall." loading="lazy" decoding="async"></div><p>Finding the wall at training</p></li>
+<li><div class="ph"><img src="/media/g-boland.webp" width="960" height="498" alt="Six athletes in navy and yellow Boland vests stand close together at a stadium." loading="lazy" decoding="async"></div><p>In Boland colours</p></li>
+<li><div class="ph"><img src="/media/g-lineup.webp" width="960" height="559" alt="Runners and their guides line up on a grass track before the start." loading="lazy" decoding="async"></div><p>Lining up for the start</p></li>
+<li><div class="ph"><img src="/media/g-medals.webp" width="824" height="606" alt="Four men stand in front of an SA Biathlon banner, three of them wearing medals." loading="lazy" decoding="async"></div><p>Medals at SA Biathlon</p></li>
+<li><div class="ph"><img src="/media/g-bench.webp" width="960" height="569" alt="Athletes in blue and green club vests sit together in the shade and talk." loading="lazy" decoding="async"></div><p>Between races</p></li>
+<li><div class="ph"><img src="/media/g-track.webp" width="960" height="579" alt="Five athletes in yellow Boland vests sit beside a red athletics track, seen from behind." loading="lazy" decoding="async"></div><p>Watching the track</p></li>
+<li><div class="ph"><img src="/media/g-shade.webp" width="960" height="579" alt="Club members rest on the grass under a tree with their bags and blankets." loading="lazy" decoding="async"></div><p>Rest in the shade</p></li>
+ </ul>
+</section>
 
-<section id="volunteer" class="alt"><div class="in">
- <h2 data-i="hQ2">For volunteers: become a guide runner</h2>
- <div id="q2"></div>
-</div></section>
+<section id="training">
+ <h2>Twice a week, one hour.</h2>
+ <ul class="week">
+  <li><b>Monday</b><span>Running</span><span class="t">17:15 to 18:15</span></li>
+  <li><b>Wednesday</b><span>Swimming</span><span class="t">17:15 to 18:15</span></li>
+ </ul>
+ <div class="where"><p><strong>Worcester Gymnasium</strong>, Worcester, Western Cape<br><span>Days and times can change, so check with us before your first visit.</span></p>
+ <a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Worcester+Gymnasium%2C+Worcester%2C+Western+Cape" target="_blank" rel="noopener">Get directions<span class="sr"> (opens Google Maps in a new tab)</span></a></div>
+ <ol class="steps">
+  <li><h3>Tell us about you</h3><p>A few short questions, one at a time. It takes three to five minutes.</p></li>
+  <li><h3>Hear from Andre</h3><p>Andre Burger follows up with every person who applies.</p></li>
+  <li><h3>Meet us there</h3><p>Come to your first practice and get to know the club.</p></li>
+ </ol>
+</section>
 
-<section id="v4"><div class="in">
- <h2 data-i="hV4">Guides share their stories (example)</h2>
- <video controls preload="metadata" playsinline poster="/media/video4.webp" data-al="hV4" aria-label="Guides share their stories (example)"><source src="/media/video4.mp4" type="video/mp4"><a href="/media/video4.mp4">Guides share their stories (example)</a></video>
- <p><button type="button" class="descBtn" data-k="V4" aria-expanded="false" aria-controls="d4">Read description</button></p>
- <p class="desc" id="d4" data-i="vDesc4" hidden tabindex="-1">Description: an example with computer voices, not real guides. Annelie, Deon, Michael and Susan’s words are read aloud and shown over blurred running scenes. They share what guiding a blind runner taught them.</p>
-</div></section>
+<section class="tint" id="about">
+ <h2>Started for blind athletes. Open to many more.</h2>
+ <div class="ph par wide" style="margin-top:56px"><img src="/media/club.webp" srcset="/media/club-800.webp 800w, /media/club.webp 1280w" sizes="(max-width:1240px) 94vw, 1200px" width="1280" height="960" alt="Eight smiling people stand close together under a tree, most of them in the club’s blue and green shirts." loading="lazy" decoding="async"></div>
+ <div class="story">
+  <div><p>Worcester Tweekamp began about four years ago through Innovation for the Blind, to give people living with disabilities real chances to play sport.</p>
+  <p>Training builds skill, confidence and independence. Around it grow teamwork and friendship, and a community that has come closer together.</p>
+  <p>Athletes who want to compete can take part in Boland Tweekamp competitions.</p></div>
+  <div><div class="film" data-film><video preload="none" playsinline poster="/media/video2.webp" aria-label="Meet the club with Andre Burger"><source src="/media/video2.mp4" type="video/mp4"><a href="/media/video2.mp4">Meet the club with Andre Burger</a></video><button class="play" type="button" aria-label="Play video: Meet the club with Andre Burger"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg></i></button></div>
+  <details class="say"><summary>Read what happens in this video</summary><p>A voice-over introduces the club while photos of training and competitions are shown. It covers who the club is for, when we run and swim, and how members grow. The voice is in Afrikaans and is a computer voice speaking for Andre.</p></details></div>
+ </div>
+</section>
 
-<section id="again" class="alt"><div class="in"><h2 data-i="hAgain">Ready to run or swim with us?</h2>
-<p class="ctas"><a class="btn go" href="#join" data-i="cta">Join the club</a><a class="btn" href="#volunteer" data-i="cta2">Become a guide runner</a></p></div></section>
+<section id="stories">
+ <h2>What it can feel like.</h2>
+ <p class="lead">These two videos are examples. They use AI actors and computer voices, not real athletes or guides.</p>
+ <div class="duo">
+  <div><div class="film" data-film><video preload="none" playsinline poster="/media/video3.webp" aria-label="An athlete’s side, example"><source src="/media/video3.mp4" type="video/mp4"><a href="/media/video3.mp4">An athlete’s side, example</a></video><button class="play" type="button" aria-label="Play video: An athlete’s side, example"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg></i></button></div><h3>An athlete’s side</h3><details class="say"><summary>Read what happens in this video</summary><p>An example with AI actors, not real athletes. Pieter and Anele speak on camera. Johan, Marietjie and Willem’s words are read aloud and shown on screen. They share how running and swimming changed them.</p></details></div>
+  <div><div class="film" data-film><video preload="none" playsinline poster="/media/video4.webp" aria-label="A guide’s side, example"><source src="/media/video4.mp4" type="video/mp4"><a href="/media/video4.mp4">A guide’s side, example</a></video><button class="play" type="button" aria-label="Play video: A guide’s side, example"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg></i></button></div><h3>A guide’s side</h3><details class="say"><summary>Read what happens in this video</summary><p>An example with computer voices, not real guides. Annelie, Deon, Michael and Susan’s words are read aloud and shown over blurred running scenes. They share what guiding a blind runner taught them.</p></details></div>
+ </div>
+</section>
 
+<section class="dark end">
+ <h2>There is a place for you.</h2>
+ <div class="acts"><button class="btn main" type="button" data-apply="q1">Join the club <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn line" type="button" data-apply="q2">Become a guide</button></div>
+ <p class="ask">A question first? <a href="mailto:templetreatments25@gmail.com?subject=Question%20about%20Worcester%20Tweekamp">Email us</a></p>
+</section>
 </main>
 
-
-<footer role="contentinfo"><div class="in">
- <p>© 2026 JC Arendse. All rights reserved. Website designed and created by JC Arendse for Worcester Tweekamp. / Webwerf ontwerp en geskep deur JC Arendse vir Worcester Tweekamp.</p>
- <p><a href="/copyright">Copyright / Kopiereg</a> · <a href="/privacy">Privacy / Privaatheid</a> · <a href="/terms">Terms / Voorwaardes</a></p>
- <p class="mini">Last updated / Laas opgedateer: 27 December 2026</p>
+<footer class="dark"><div class="row">
+ <img src="/media/logo.webp" width="600" height="659" alt="Worcester Tweekamp club logo: a runner and a swimmer in front of blue mountains, vineyards and a white church. Run, Swim, Belong." loading="lazy">
+ <small>© 2026 JC Arendse. All rights reserved.<br>Website designed and created by JC Arendse for Worcester Tweekamp.</small>
+ <nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/copyright">Copyright</a></nav>
 </div></footer>
 
-<script>
-const T={
-en:{nAbout:"About",nJoin:"Join the club",nVol:"Volunteer guide",hQ1:"For athletes with a disability: join the club",hQ2:"For volunteers: become a guide runner",snd:"Sound cues",h1:"Sport is for everyone",sub:"Worcester Tweekamp gives people living with disabilities a place to run, swim and belong.",cta:"Join the club",cta2:"Become a guide runner",hAgain:"Ready to run or swim with us?",hPhoto:"Welcome to Worcester Tweekamp",hV1:"Race day: running and swimming",hV2:"Meet the club with Andre Burger",hAbout:"About Worcester Tweekamp",soon:"This video is coming soon.",dRead:"Read description",dHide:"Hide description",nV:"video",nP:"photo",vDesc0:"Description: the club logo. A runner and a swimmer in front of blue mountains, vineyards and a white church, above the words Worcester Tweekamp Club: Run, Swim, Belong.",vDesc5:"Description: eight smiling people stand close together under a tree, most of them in the club’s blue and green shirts.",hClub:"Our club",hV3:"Athletes share their stories (example)",hV4:"Guides share their stories (example)",
-vDesc1:"Description: athletes race in the pool and run on a grass field, many of them beside a guide. You hear the crowd cheering them on.",vDesc2:"Description: a voice-over introduces the club while photos of training and competitions are shown. It covers who the club is for, when we run and swim, and how members grow.",vDesc3:"Description: an example with AI actors, not real athletes. Pieter and Anele speak on camera. Johan, Marietjie and Willem’s words are read aloud and shown on screen. They share how running and swimming changed them.",vDesc4:"Description: an example with computer voices, not real guides. Annelie, Deon, Michael and Susan’s words are read aloud and shown over blurred running scenes. They share what guiding a blind runner taught them.",
-
-mT:"Background music",mP:"A music track will play softly in the background while you answer the questions. You can pause, mute or stop it at any time, and the quiz works without it.",mNo:"Continue without music",mYes:"Continue with music"},
-af:{nAbout:"Oor ons",nJoin:"Sluit aan",nVol:"Vrywillige gids",hQ1:"Vir atlete met ’n gestremdheid: sluit by die klub aan",hQ2:"Vir vrywilligers: word ’n gidshardloper",snd:"Klankaanwysers",h1:"Sport is vir almal",sub:"Worcester Tweekamp gee mense met gestremdhede ’n plek om te hardloop, swem en behoort.",cta:"Sluit by die klub aan",cta2:"Word ’n gidshardloper",hAgain:"Reg om saam met ons te hardloop of swem?",hPhoto:"Welkom by Worcester Tweekamp",hV1:"Kompetisiedag: hardloop en swem",hV2:"Ontmoet die klub saam met Andre Burger",hAbout:"Oor Worcester Tweekamp",soon:"Hierdie video kom binnekort.",dRead:"Lees beskrywing",dHide:"Versteek beskrywing",nV:"video",nP:"foto",vDesc0:"Beskrywing: die klublogo. ’n Hardloper en ’n swemmer voor blou berge, wingerde en ’n wit kerk, bo die woorde Worcester Tweekamp Klub: Run, Swim, Belong.",vDesc5:"Beskrywing: agt mense staan glimlaggend styf teen mekaar onder ’n boom, die meeste in die klub se blou en groen hemde.",hClub:"Ons klub",hV3:"Atlete deel hul stories (voorbeeld)",hV4:"Gidse deel hul stories (voorbeeld)",
-vDesc1:"Beskrywing: atlete jaag in die swembad en hardloop op ’n grasveld, baie van hulle langs ’n gids. Jy hoor hoe die skare hulle aanmoedig.",vDesc2:"Beskrywing: ’n stem stel die klub bekend terwyl foto’s van oefening en kompetisies wys. Dit vertel vir wie die klub is, wanneer ons hardloop en swem, en hoe lede groei.",vDesc3:"Beskrywing: ’n voorbeeld met KI-akteurs, nie regte atlete nie. Pieter en Anele praat voor die kamera. Johan, Marietjie en Willem se woorde word voorgelees en op die skerm gewys. Hulle vertel hoe hardloop en swem hulle verander het.",vDesc4:"Beskrywing: ’n voorbeeld met rekenaarstemme, nie regte gidse nie. Annelie, Deon, Michael en Susan se woorde word voorgelees en oor dowwe hardlooptonele gewys. Hulle vertel wat hulle by ’n blinde hardloper geleer het.",
-
-mT:"Agtergrondmusiek",mP:"’n Musieksnit speel saggies op die agtergrond terwyl jy die vrae beantwoord. Jy kan dit enige tyd onderbreek, demp of stop, en die vasvra werk sonder dit.",mNo:"Gaan voort sonder musiek",mYes:"Gaan voort met musiek"}};
-const UI={en:{start:"Start",qof:(a,b)=>`Question ${a} of ${b}`,next:"Next",back:"Back",review:"Review your answers",submit:"Submit application",edit:"Go back and change",req:"This question needs an answer before you continue.",consent:"I agree that Worcester Tweekamp may use my answers to respond to my application (POPIA).",consentErr:"Tick the consent box to submit.",words:n=>`${n} of 35 words`,wordErr:"Your answer is over 35 words. Shorten it to 35 words or fewer.",age:"Enter a whole number from 0 to 99.",email:"Enter an email address like name@example.com.",phone:"Enter a South African mobile number with 10 digits, like 082 123 4567.",thanks:"Thank you, ",thanks2:"Your application is in, and the club will contact you. Come and join us at Worcester Gymnasium: running on Mondays and swimming on Wednesdays, both 17:15 to 18:15.",demoNote:"This preview is not yet connected to an email service, so nothing was sent.",pick:"Choose all that apply (up to 10).",skip:"Optional",exit:"Exit quiz",exited:"You have left the quiz. Your answers are kept, and you can start again at any time.",musicCtl:"Music",pause:"Pause music",play:"Play music",mute:"Mute",stop:"Stop music",yes:"Yes",no:"No",on:"on",off:"off",intro1:"These questions help the club learn about you and your sporting interests. It takes three to five minutes.",intro2:"Volunteer guides help disabled athletes run safely and with confidence. These questions take three to five minutes.",title1:"Join Worcester Tweekamp",title2:"Volunteering as a guide runner",sendErr:"We could not send your application. Check your connection and try again in a few minutes."},
-af:{start:"Begin",qof:(a,b)=>`Vraag ${a} van ${b}`,next:"Volgende",back:"Terug",review:"Hersien jou antwoorde",submit:"Dien aansoek in",edit:"Gaan terug en verander",req:"Beantwoord asseblief hierdie vraag voor jy voortgaan.",consent:"Ek stem in dat Worcester Tweekamp my antwoorde mag gebruik om op my aansoek te antwoord (POPIA).",consentErr:"Merk die toestemmingsblokkie om in te dien.",words:n=>`${n} van 35 woorde`,wordErr:"Jou antwoord is meer as 35 woorde. Maak dit 35 woorde of minder.",age:"Voer ’n heelgetal van 0 tot 99 in.",email:"Voer ’n e-posadres soos naam@voorbeeld.com in.",phone:"Voer ’n Suid-Afrikaanse selfoonnommer met 10 syfers in, soos 082 123 4567.",thanks:"Dankie, ",thanks2:"Jou aansoek is ontvang en die klub sal jou kontak. Kom oefen saam by die Worcester Gymnasium: hardloop op Maandae en swem op Woensdae, albei 17:15 tot 18:15.",demoNote:"Hierdie voorskou is nog nie aan ’n e-posdiens gekoppel nie, so niks is gestuur nie.",pick:"Kies almal wat van toepassing is (tot 10).",skip:"Opsioneel",exit:"Verlaat vasvra",exited:"Jy het die vasvra verlaat. Jou antwoorde word bewaar, en jy kan enige tyd weer begin.",musicCtl:"Musiek",pause:"Onderbreek musiek",play:"Speel musiek",mute:"Demp",stop:"Stop musiek",yes:"Ja",no:"Nee",on:"aan",off:"af",intro1:"Hierdie vrae help die klub om jou en jou sportbelangstelling te leer ken. Dit neem drie tot vyf minute.",intro2:"Vrywillige gidse help gestremde atlete om veilig en met selfvertroue te hardloop. Hierdie vrae neem drie tot vyf minute.",title1:"Sluit by Worcester Tweekamp aan",title2:"Vrywillig as gidshardloper",sendErr:"Ons kon nie jou aansoek stuur nie. Kyk jou verbinding en probeer weer oor ’n paar minute."}};
-let L="en";
-const yn=[{v:"yes",en:"Yes",af:"Ja"},{v:"no",en:"No",af:"Nee"}];
-const gender=[{v:"f",en:"Female",af:"Vroulik"},{v:"m",en:"Male",af:"Manlik"},{v:"nb",en:"Non-binary",af:"Nie-binêr"},{v:"o",en:"Other",af:"Ander"}];
-const sports=[["Running","Hardloop"],["Swimming","Swem"],["Rugby","Rugby"],["Football (soccer)","Sokker"],["Cricket","Krieket"],["Netball","Netbal"],["Athletics","Atletiek"],["Cycling","Fietsry"],["Hockey","Hokkie"],["Other","Ander"]].map(([e,a])=>({v:e,en:e,af:a}));
-const freq=["Never|Nooit","Once a week|Een keer per week","Twice a week|Twee keer per week","Three times a week|Drie keer per week","Four times a week|Vier keer per week","Five times a week|Vyf keer per week","Six times a week|Ses keer per week","Every day|Elke dag"].map((s,i)=>{const[e,a]=s.split("|");return{v:i,en:e,af:a}});
-const will=[{v:"yes",en:"Yes",af:"Ja"},{v:"maybe",en:"Maybe",af:"Miskien"},{v:"notyet",en:"Not yet",af:"Nog nie"}];
-const when=[{v:"week",en:"This week",af:"Hierdie week"},{v:"month",en:"Within a month",af:"Binne ’n maand"},{v:"later",en:"Later",af:"Later"}];
-const lift=[{v:"yes",en:"Yes",af:"Ja"},{v:"lift",en:"I would need a lift",af:"Ek sal ’n rit nodig hê"},{v:"unsure",en:"Not sure yet",af:"Nog nie seker nie"}];
-const circ=[["Student","Student"],["Working","Werkend"],["Stay-at-home parent","Tuisblyfouer"],["Retired","Afgetree"],["Other","Ander"]].map(([e,a])=>({v:e,en:e,af:a}));
-const SEC={en:["Part 1 of 2: About you","Part 2 of 2: About sport and the club"],af:["Deel 1 van 2: Oor jou","Deel 2 van 2: Oor sport en die klub"]};
-const PERS={q1:["first","last","age","gender","email","phone","aid","dis"],q2:["first","last","age","gender","email","phone","aid","dstat"]};
-const Q={
-q1:{n:1,quiz:"Join",qs:[
-{id:"first",t:"text",en:"First name",af:"Voornaam",req:1},{id:"last",t:"text",en:"Surname",af:"Van",req:1},
-{id:"age",t:"age",en:"Age (0 to 99)",af:"Ouderdom (0 tot 99)",req:1},
-{id:"gender",t:"radio",en:"Gender",af:"Geslag",o:gender,req:1},
-{id:"email",t:"email",en:"Email address",af:"E-posadres",req:1},{id:"phone",t:"tel",en:"Mobile phone number",af:"Selfoonnommer",req:1},
-{id:"worc",t:"radio",en:"Do you live in Worcester?",af:"Woon jy in Worcester?",o:yn,req:1},
-{id:"club",t:"radio",en:"Are you currently a member of a sports team or sports club?",af:"Is jy tans lid van ’n sportspan of sportklub?",o:yn,req:1},
-{id:"freq",t:"radio",en:"How many times a week do you exercise?",af:"Hoeveel keer per week oefen jy?",o:freq,req:1},
-{id:"sports",t:"check",en:"Which sports do you currently participate in?",af:"Aan watter sporte neem jy tans deel?",o:sports},
-{id:"dis",t:"text",en:"What is your disability?",af:"Wat is jou gestremdheid?",req:1},
-{id:"aid",t:"radio",en:"Do you have medical aid?",af:"Het jy mediese fonds?",o:yn,req:1},
-{id:"will",t:"radio",en:"Would you like to come to practice every week?",af:"Wil jy elke week by die oefening kom?",o:will,req:1},
-{id:"start",t:"radio",en:"When could you start coming to practice?",af:"Wanneer kan jy begin oefen?",o:when,req:1},
-{id:"lift",t:"radio",en:"Can you get to Worcester Gymnasium on practice days?",af:"Kan jy op oefendae by die Worcester Gymnasium uitkom?",o:lift,req:1},
-{id:"why",t:"words",en:"Why would you like to join Worcester Tweekamp? (optional, up to 35 words)",af:"Hoekom wil jy by Worcester Tweekamp aansluit? (opsioneel, tot 35 woorde)"}]},
-q2:{n:2,quiz:"Volunteer guide",qs:[
-{id:"first",t:"text",en:"First name",af:"Voornaam",req:1},{id:"last",t:"text",en:"Surname",af:"Van",req:1},
-{id:"age",t:"age",en:"Age",af:"Ouderdom",req:1},
-{id:"email",t:"email",en:"Email address",af:"E-posadres",req:1},{id:"phone",t:"tel",en:"Mobile phone number",af:"Selfoonnommer",req:1},
-{id:"aid",t:"radio",en:"Do you have medical aid?",af:"Het jy mediese fonds?",o:yn,req:1},
-{id:"gender",t:"radio",en:"Gender",af:"Geslag",o:gender,req:1},
-{id:"dstat",t:"radio",en:"Disability status",af:"Gestremdheidstatus",o:[{v:"d",en:"Disabled",af:"Gestremd"},{v:"a",en:"Able-bodied",af:"Gesond van liggaam"}],req:1},
-{id:"guided",t:"radio",en:"Have you ever guided a disabled or visually impaired runner before?",af:"Het jy al ooit ’n gestremde of visueel gestremde hardloper gelei?",o:yn,req:1},
-{id:"club",t:"radio",en:"Are you currently a member of a sports team or sports club?",af:"Is jy tans lid van ’n sportspan of sportklub?",o:yn,req:1},
-{id:"sports",t:"check",en:"Which sports do you currently participate in?",af:"Aan watter sporte neem jy tans deel?",o:sports},
-{id:"avail",t:"radio",en:"How often would you be available to volunteer as a guide?",af:"Hoe gereeld sal jy beskikbaar wees om vrywillig as gids te help?",o:freq.slice(0,4),req:1},
-{id:"start",t:"radio",en:"When could you start helping at practice?",af:"Wanneer kan jy begin help by die oefening?",o:when,req:1},
-{id:"lift",t:"radio",en:"Can you get to Worcester Gymnasium on practice days?",af:"Kan jy op oefendae by die Worcester Gymnasium uitkom?",o:lift,req:1},
-{id:"circ",t:"radio",en:"Which best describes your current circumstances?",af:"Wat beskryf jou huidige omstandighede die beste?",o:circ,req:1}]}};
-Object.keys(Q).forEach(k=>{const P=PERS[k];Q[k].qs.sort((a,b)=>{const ia=P.indexOf(a.id),ib=P.indexOf(b.id);const pa=ia>=0,pb=ib>=0;if(pa&&pb)return ia-ib;if(pa)return -1;if(pb)return 1;return 0});Q[k].qs.forEach(x=>x.part=P.includes(x.id)?0:1)});
-/* Scoring out of 10, approved by Andre Burger. It only decides who Andre follows up first. Everyone gets the same welcome. Disability, gender, age, medical aid, transport and how much someone writes never score. */
-const det=a=>a.first&&a.last&&a.email&&a.phone?2:0,startPts=a=>({week:3,month:2,later:1})[a.start]||0,active=a=>(a.freq>0||(a.sports||[]).length)?1:0;
-const score={
-q1:a=>Math.max(1,det(a)+(({yes:3,maybe:1})[a.will]||0)+startPts(a)+(a.worc==="yes"?1:0)+active(a)),
-q2:a=>Math.max(1,det(a)+(a.avail>=2?3:a.avail===1?2:0)+startPts(a)+(a.guided==="yes"?1:0)+active(a))};
-const MUSIC="/media/quiz.mp3"; // quiz background music, loops
-const PRACTICE={place:"Worcester Gymnasium"};
-function email(first,l){const p=PRACTICE;return l==="af"?{subject:"Welkom by Worcester Tweekamp, "+first+"!",body:`Hallo ${first},
-
-Dis Andre hier. Dankie dat jy tyd gemaak het om die vasvra te voltooi. Ek is regtig bly jy stel belang!
-
-By Worcester Tweekamp is almal welkom. Ons oefen, ons lag (soms oor my grappe, wat nie altyd werk nie) en ons help mekaar om verder te kom. Jy hoef niks voor te gee nie, kom net soos jy is.
-
-Kom ons ontmoet by die oefening:
-Maandae: hardloop, 17:15 tot 18:15
-Woensdae: swem, 17:15 tot 18:15
-Plek: ${p.place}
-
-Het jy vrae oor oefentye, kompetisies of waar om te parkeer? Antwoord gerus op hierdie e-pos.
-
-Ons hoop om jou binnekort by die oefening te sien en jou te leer ken.
-
-Take care,
-Andre Burger
-Worcester Tweekamp`}:{subject:"Welcome to Worcester Tweekamp, "+first+"!",body:`Hi ${first},
-
-It's Andre here. Thank you for taking the time to complete the quiz. I'm really glad you're interested!
-
-At Worcester Tweekamp, everyone is welcome. We train, we laugh (often at my jokes, which don't always land) and we help each other get further. You don't have to be anyone special, just come as you are.
-
-Here's where to find us:
-Mondays: running, 17:15 to 18:15
-Wednesdays: swimming, 17:15 to 18:15
-Place: ${p.place}
-
-If you have questions about practice times, competitions or where to park, just reply to this email.
-
-We hope to see you soon at practice and to get to know you.
-
-Take care,
-Andre Burger
-Worcester Tweekamp`}}
-const ENDPOINT="https://formspree.io/f/xzegvajb"; // Formspree form: sends every application to the club mailbox
-const $=s=>document.querySelector(s);
-const track=(u,d)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d),keepalive:true}).catch(()=>{});
-const SRC=(()=>{try{const q=new URLSearchParams(location.search),t=(q.get("utm_source")||q.get("src")||q.get("ref")||"").toLowerCase().replace(/[^a-z0-9._-]/g,"").slice(0,30);if(t)return t;if(document.referrer){const h=new URL(document.referrer).hostname.replace(/^www\./,"");if(h&&h!==location.hostname)return h.slice(0,40)}}catch(e){}return"direct"})();
-const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-const ping=(k,s)=>{s.id=s.id||rid();track("/api/event",{id:s.id,quiz:k,step:s.step,src:SRC})};
-track("/api/visit",{id:rid(),src:SRC});
-const say=m=>{const s=$("#status");s.textContent="";setTimeout(()=>s.textContent=m,60)};
-let sound=false,ac;
-function tick(f=660){if(!sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.15);o.stop(ac.currentTime+.16)}catch(e){}}
-const st={};const music={q1:null,q2:null};let audioEl;
-function setLang(l){L=l;document.documentElement.lang=l;
- $("#bEN").setAttribute("aria-pressed",l==="en");$("#bAF").setAttribute("aria-pressed",l==="af");
- document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(T[l][k]!==undefined&&k!=="snd")e.textContent=T[l][k]});
- $("#bSnd").textContent=T[l].snd+": "+UI[l][sound?"on":"off"];
- document.querySelectorAll("[data-al]").forEach(e=>e.setAttribute("aria-label",T[l][e.dataset.al]));["q1","q2"].forEach(k=>render(k));lab();say(l==="en"?"Language: English":"Taal: Afrikaans")}
-function render(k){const el=$("#"+k),s=st[k]=st[k]||{step:-1,a:{}},u=UI[L],q=Q[k],qs=q.qs;let h="";
- if(s.done){h=`<div class="quiz" tabindex="-1" id="${k}f"><h3>${u.thanks}${esc(s.a.first)}</h3><p>${u.thanks2}</p>${ENDPOINT?"":`<p class="mini">${u.demoNote}</p>`}</div>`}
- else if(s.step<0){h=`<p>${k==="q1"?u.intro1:u.intro2}</p><button class="primary" id="${k}s">${u.start}</button>`}
- else{const musicBar=audioEl?`<div class="ctl" role="group" aria-label="${u.musicCtl}"><button data-m="pp">${audioEl.paused?u.play:u.pause}</button><button data-m="mu" aria-pressed="${audioEl.muted}">${u.mute}</button><button data-m="st">${u.stop}</button></div>`:"";
-  if(s.step<qs.length){const x=qs[s.step];h=`<div class="quiz">${musicBar}<p aria-live="polite" id="${k}p">${SEC[L][x0(s,qs)]}</p><div class="prog" aria-hidden="true"><i style="width:${(s.step+1)/qs.length*100}%"></i></div>${field(k,x,s)}<div id="${k}e" class="err" role="alert"></div><div class="nav2"><button id="${k}b" ${s.step?"":"disabled"}>${u.back}</button><button class="primary" id="${k}n">${u.next}</button><button id="${k}x">${u.exit}</button></div></div>`}
-  else{h=`<div class="quiz"><h3 id="${k}r" tabindex="-1">${u.review}</h3><dl class="rev">${qs.map((x,i)=>`<dt>${x[L]}</dt><dd>${esc(show(x,s.a[x.id]))||"–"}</dd>`).join("")}</dl><label class="opt"><input type="checkbox" id="${k}c" ${s.consent?"checked":""}><span>${u.consent}</span></label><div id="${k}e" class="err" role="alert"></div><div class="nav2"><button id="${k}b">${u.edit}</button><button class="primary" id="${k}sub">${u.submit}</button><button id="${k}x">${u.exit}</button></div></div>`}}
- el.innerHTML=h;wire(k)}
-const x0=(s,qs)=>qs[s.step].part;
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function show(x,v){if(x.o){if(x.t==="check")return(v||[]).map(i=>x.o.find(o=>o.v===i)[L]).join(", ");const o=x.o.find(o=>String(o.v)===String(v));return o?o[L]:""}return v||""}
-function field(k,x,s){const v=s.a[x.id],opt=x.req?"":` <span class="mini">(${UI[L].skip})</span>`;
- if(x.o){const ck=x.t==="check";return `<fieldset><legend id="${k}l" tabindex="-1">${x[L]}${x.req?"":opt}</legend>${ck?`<p class="mini">${UI[L].pick}</p>`:""}<div class="opts2">${x.o.map(o=>`<label class="opt"><input type="${ck?"checkbox":"radio"}" name="${x.id}" value="${o.v}" ${ck?((v||[]).includes(o.v)?"checked":""):(String(v)===String(o.v)?"checked":"")}><span>${o[L]}</span></label>`).join("")}</div></fieldset>`}
- if(x.t==="words")return `<label for="${k}i" id="${k}l" tabindex="-1" style="font:700 1.3rem 'Trebuchet MS'">${x[L]}</label><textarea id="${k}i" rows="4" spellcheck="true" aria-describedby="${k}wc">${esc(v||"")}</textarea><p id="${k}wc" class="mini" aria-live="polite">${UI[L].words(wc(v||""))}</p>`;
- const ty={text:"text",email:"email",tel:"tel",age:"number"}[x.t],ex=x.t==="age"?' min="0" max="99" step="1" inputmode="numeric"':x.t==="tel"?' inputmode="tel" autocomplete="tel"':x.t==="email"?' autocomplete="email"':x.id==="first"?' autocomplete="given-name"':x.id==="last"?' autocomplete="family-name"':"";
- return `<label for="${k}i" id="${k}l" tabindex="-1" style="font:700 1.3rem 'Trebuchet MS'">${x[L]}</label><input id="${k}i" type="${ty}"${ex} value="${esc(v??"")}" ${x.req?'aria-required="true"':""} aria-describedby="${k}e" spellcheck="false">`}
-const wc=t=>(t.trim()?t.trim().split(/\s+/).length:0);
-function val(k,x,v){const u=UI[L];
- if(x.req&&(v===undefined||v===""||v===null||(Array.isArray(v)&&!v.length)))return u.req;
- if(x.t==="age"&&!/^\d{1,2}$/.test(String(v)))return u.age;
- if(x.t==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return u.email;
- if(x.t==="tel"&&String(v).replace(/[\s()-]/g,"").replace(/^\+27/,"0").replace(/\D/g,"").length!==10)return u.phone;
- if(x.t==="words"&&wc(v||"")>35)return u.wordErr;return""}
-function read(k,x){if(x.t==="check")return[...document.querySelectorAll(`#${k} input[name=${x.id}]:checked`)].map(i=>i.value);
- if(x.o){const r=document.querySelector(`#${k} input[name=${x.id}]:checked`);return r?(x.id==="freq"||x.id==="avail"?+r.value:r.value):undefined}
- const i=$("#"+k+"i");return i?i.value:""}
-function focusQ(k){const e=$("#"+k+"l")||$("#"+k+"r");e&&e.focus()}
-function wire(k){const s=st[k],q=Q[k],qs=q.qs,u=UI[L],g=id=>document.getElementById(k+id);
- if(g("s"))g("s").onclick=()=>{tick(520);go(true,k)};
- document.querySelectorAll(`#${k} [data-m]`).forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="pp")audioEl.paused?audioEl.play():audioEl.pause();if(m==="mu")audioEl.muted=!audioEl.muted;if(m==="st"){audioEl.pause();audioEl.currentTime=0}render(k);focusM(k,m)});
- const wi=g("i");if(wi&&qs[s.step]&&qs[s.step].t==="words")wi.oninput=()=>{const n=wc(wi.value);g("wc").textContent=u.words(n)+(n>35?". "+u.wordErr:"")};
- if(g("n"))g("n").onclick=()=>{const x=qs[s.step],v=read(k,x),e=val(k,x,v);if(e){g("e").textContent=e;tick(220);const f=document.querySelector(`#${k} input, #${k} textarea`);f&&f.focus();return}s.a[x.id]=v;s.step++;ping(k,s);tick();render(k);focusQ(k);say(s.step<qs.length?"":u.review)};
- if(g("b"))g("b").onclick=()=>{const x=qs[s.step];if(x){s.a[x.id]=read(k,x)}s.step=s.step<qs.length?s.step-1:qs.length-1;render(k);focusQ(k)};
- if(g("c"))g("c").onchange=e=>s.consent=e.target.checked;
- if(g("x"))g("x").onclick=()=>{if(audioEl){audioEl.pause();audioEl.currentTime=0;audioEl=null}const x=qs[s.step];if(x)s.a[x.id]=read(k,x);s.step=-1;tick(330);render(k);const b=g("s");b&&b.focus();say(UI[L].exited)};
- if(g("sub"))g("sub").onclick=async()=>{if(!g("c").checked){g("e").textContent=u.consentErr;tick(220);g("c").focus();return}
-  const sc=score[k](s.a),when=new Date().toISOString();const payload={quiz:q.quiz,score:sc,outOf:10,submitted:when,answers:s.a,passMark:7,everyoneWelcome:true,participantEmail:Object.assign({to:s.a.email},email(s.a.first,L)),note:"Score is a guide only. Every applicant is followed up by Andre Burger."};
-  if(ENDPOINT){try{const keep=L;L="en";const flat={_subject:`New ${q.quiz} application: ${s.a.first} ${s.a.last} (${sc}/10)`,email:s.a.email,name:`${s.a.first} ${s.a.last}`,quiz:q.quiz,score:`${sc} out of 10`,submitted:when,site_language:keep};qs.forEach(x=>{flat[x.en]=show(x,s.a[x.id])});const em=email(s.a.first,keep);flat.andre_follow_up_subject=em.subject;flat.andre_follow_up_email=em.body;L=keep;const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(flat)});if(!r.ok)throw new Error("send failed")}catch(e){g("e").textContent=u.sendErr;return}}
-  const ans={},kl=L;L="en";qs.forEach(x=>ans[x.en]=show(x,s.a[x.id]));L=kl;
-  track("/api/submit",{id:s.id,quiz:k,src:SRC,lang:L,score:sc,first:s.a.first,last:s.a.last,email:s.a.email,phone:s.a.phone,answers:ans});
-  s.done=true;if(audioEl){audioEl.pause();audioEl.currentTime=0;audioEl=null}tick(784);render(k);$("#"+k+"f").focus();say(u.thanks2)}}
-function focusM(k,m){const b=document.querySelector(`#${k} [data-m="${m}"]`);b&&b.focus()}
-function lab(){document.querySelectorAll(".descBtn").forEach(b=>{b.textContent=T[L].dRead})}
-document.querySelectorAll(".descBtn").forEach(b=>b.onclick=()=>{const p=document.getElementById(b.getAttribute("aria-controls")),o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!o));p.hidden=o;lab();tick(o?400:700);if(!o)p.focus()});
-
-function go(withMusic,k){
- if(withMusic){if(!audioEl){audioEl=new Audio(MUSIC);audioEl.loop=true;audioEl.volume=.15}if(audioEl.src){audioEl.play().catch(()=>{})}}
- st[k].step=0;ping(k,st[k]);render(k);focusQ(k);say("")}
-$("#bEN").onclick=()=>setLang("en");$("#bAF").onclick=()=>setLang("af");
-$("#bSnd").onclick=e=>{sound=!sound;e.target.setAttribute("aria-pressed",sound);e.target.textContent=T[L].snd+": "+UI[L][sound?"on":"off"];tick(600)};
-document.querySelectorAll('nav a').forEach(a=>a.addEventListener("click",()=>{tick(500);const t=document.querySelector(a.getAttribute("href"));setTimeout(()=>{const h=t.querySelector("h2"),f=h||t;f.tabIndex=-1;f.focus();say(h?h.textContent:a.textContent)},350)}));
-setLang("en");
-if(matchMedia("(prefers-reduced-motion: no-preference)").matches&&"IntersectionObserver" in window){
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
- document.querySelectorAll("section h2,.cols>div,video,#club img").forEach(e=>{e.classList.add("rv");io.observe(e)});
-}
-</script>
+<dialog class="app" id="app" aria-labelledby="apptitle"></dialog>
+<script src="/site.js" defer></script>
 </body>
 </html>

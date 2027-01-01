@@ -5,15 +5,18 @@ const {DASH_PASSWORD:PW,MAIL_URL,MAIL_SECRET}=process.env;
 const SITE="https://worcester-tweekamp-production.up.railway.app";
 const clean=(v,n=200)=>String(v??"").replace(/[\r\n]+/g," ").slice(0,n);
 const PAGES={"/":"index.html","/index.html":"index.html","/google341bb02d7c6972db.html":"google341bb02d7c6972db.html","/dashboard":"dashboard.html","/copyright":"copyright.html","/privacy":"privacy.html","/terms":"terms.html"};
+const ASSETS={"/site.css":"text/css","/site.js":"text/javascript"};
 const CACHE={};
-for(const f of new Set(Object.values(PAGES))){const b=fs.readFileSync(path.join(__dirname,f));CACHE[f]={b,z:zlib.gzipSync(b)}}
-const TYPES={".mp4":"video/mp4",".jpg":"image/jpeg",".webp":"image/webp",".mp3":"audio/mpeg"};
+const put=(f,b)=>CACHE[f]={b,z:zlib.gzipSync(b)},VER={};
+for(const u in ASSETS){const b=fs.readFileSync(path.join(__dirname,u));put(u,b);VER[u]=u+"?v="+crypto.createHash("sha256").update(b).digest("hex").slice(0,10)}
+for(const f of new Set([...Object.values(PAGES),"404.html"]))put(f,Buffer.from(fs.readFileSync(path.join(__dirname,f),"utf8").replace(/"(\/site\.(?:css|js))"/g,(m,u)=>`"${VER[u]}"`)));
+const TYPES={".mp4":"video/mp4",".jpg":"image/jpeg",".webp":"image/webp",".mp3":"audio/mpeg",".png":"image/png",".woff2":"font/woff2"};
 const STAGES=new Set(["new","welcomed","joined","notjoining"]);
 const MEDIA=new Set(fs.readdirSync(path.join(__dirname,"media")).filter(f=>TYPES[path.extname(f)]));
 const same=(a,b)=>{const h=x=>crypto.createHash("sha256").update(x).digest();return crypto.timingSafeEqual(h(a),h(b))};
 const SAFE={"X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"strict-origin-when-cross-origin"};
 function media(req,res,name){
-  const file=path.join(__dirname,"media",name),size=fs.statSync(file).size,h={...SAFE,"Content-Type":TYPES[path.extname(name)],"Accept-Ranges":"bytes","Cache-Control":"public, max-age=3600"};
+  const file=path.join(__dirname,"media",name),size=fs.statSync(file).size,h={...SAFE,"Content-Type":TYPES[path.extname(name)],"Accept-Ranges":"bytes","Cache-Control":`public, max-age=${name.endsWith(".woff2")?31536000:604800}`};
   let a=0,z=size-1,code=200;const m=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range||"");
   if(m&&(m[1]||m[2])){
     if(m[1]){a=+m[1];if(m[2])z=Math.min(+m[2],z)}else a=Math.max(0,size-m[2]);
@@ -50,11 +53,11 @@ http.createServer(async(req,res)=>{
       if(url==="/api/data"){const[rows,vis]=await Promise.all([db.query("select * from q order by updated desc"),db.query("select src,count(*)::int n from v group by src order by n desc")]);return out(200,JSON.stringify({rows:rows.rows.map(r=>({...r,whatsapp:whatsapp(r)})),visits:vis.rows}),"application/json",{"Cache-Control":"no-store"})}
       if(url==="/health"){await db.query("select 1 from q limit 1");return out(200,"ok")}
       if(url==="/robots.txt")return out(200,`User-agent: *\nAllow: /\nDisallow: /dashboard\nDisallow: /api/\nSitemap: ${SITE}/sitemap.xml\n`);
-      if(url==="/sitemap.xml")return out(200,`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/</loc><lastmod>2026-12-26</lastmod></url></urlset>\n`,"application/xml");
+      if(url==="/sitemap.xml")return out(200,`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/</loc><lastmod>2027-01-01</lastmod></url></urlset>\n`,"application/xml");
       if(url.startsWith("/media/")&&MEDIA.has(url.slice(7)))return media(req,res,url.slice(7));
-      if(!PAGES[url])return out(404,"Not found");
-      const page=CACHE[PAGES[url]],h={"Cache-Control":url==="/dashboard"?"no-store":"no-cache","Vary":"Accept-Encoding"};
-      return /gzip/.test(req.headers["accept-encoding"]||"")?out(200,page.z,"text/html",{...h,"Content-Encoding":"gzip"}):out(200,page.b,"text/html",h);
+      const asset=ASSETS[url],page=CACHE[asset?url:PAGES[url]||"404.html"],code=asset||PAGES[url]?200:404,type=asset||"text/html";
+      const h={"Cache-Control":asset&&req.url.includes("?v=")?"public, max-age=31536000, immutable":url==="/dashboard"?"no-store":"no-cache","Vary":"Accept-Encoding"};
+      return /gzip/.test(req.headers["accept-encoding"]||"")?out(code,page.z,type,{...h,"Content-Encoding":"gzip"}):out(code,page.b,type,h);
     }
     if(req.method!=="POST")return out(405);
     let body="";for await(const c of req){body+=c;if(body.length>2e4)return out(413)}
