@@ -80,11 +80,9 @@ details.say p{padding:0 0 8px}
 .story p{font-size:1.375rem;line-height:1.4}
 .quizzes{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
 .start{display:flex;flex-direction:column;align-items:stretch;padding:clamp(24px,3vw,40px);border-radius:16px;background:var(--paper);scroll-margin-top:96px}
-.start .hint{margin:8px 0 24px}
-.start label{font-weight:700;margin-bottom:8px}
-.start .btn{margin-top:20px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:48px 32px;margin-top:56px}
-.duo .film{margin-top:0}.duo h3{margin-top:20px}
+.start .btn{margin-top:24px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:48px 32px}
+.duo .film{margin-top:20px}.duo h2{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.12;letter-spacing:-.015em}
 @media(max-width:760px){.story,.quizzes,.duo{grid-template-columns:1fr}}
 
 .end h2{font-size:clamp(2.75rem,8.4vw,7rem);font-weight:900;font-stretch:118%;line-height:.96;letter-spacing:-.035em}
@@ -113,6 +111,11 @@ dialog.app::backdrop{background:rgba(4,9,18,.72)}
 .icb:active{transform:scale(.94)}
 .icb[aria-pressed=true]{background:var(--tint)}
 @media(hover:hover){.icb:hover{background:var(--tint)}}
+.tune{display:flex;gap:8px;padding:4px 24px 12px}
+.tune button{flex:1 1 auto;min-height:44px;padding:4px 10px;border:2px solid var(--line);border-radius:10px;background:none;font-size:1rem;font-weight:600;cursor:pointer;touch-action:manipulation}
+.tune [aria-pressed=true]{background:#0a62d0;border-color:#0a62d0;color:#fff}
+@media(hover:hover){.tune button:not([aria-pressed=true]):hover{background:var(--tint)}}
+.anav.pick{flex-wrap:wrap}.anav.pick .btn{flex:1 1 220px}
 .prog{padding:4px 24px 0}
 .prog p{font-size:1rem;color:var(--mute);font-variant-numeric:tabular-nums}
 .prog div{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}

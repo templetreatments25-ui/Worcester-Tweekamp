@@ -63,31 +63,21 @@
  <h2>Tell us about you.</h2>
  <p class="lead">A few short questions, one at a time. It takes three to five minutes.</p>
  <div class="quizzes">
-  <form class="start" id="join" data-quiz="q1" aria-labelledby="join-h" novalidate>
+  <div class="start" id="join">
    <h3 id="join-h">Join as an athlete</h3>
-   <p class="hint" id="join-n">Question 1 of 16</p>
-   <label for="join-f">First name</label>
-   <input class="field" id="join-f" type="text" autocomplete="given-name" spellcheck="false" aria-required="true" aria-describedby="join-n join-e">
-   <p class="err" id="join-e" role="alert"></p>
-   <button class="btn main" type="submit">Next <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  </form>
-  <form class="start" id="volunteer" data-quiz="q2" aria-labelledby="volunteer-h" novalidate>
+   <button class="btn main" type="button" id="join-b" data-quiz="q1" aria-labelledby="join-b join-h">Start</button>
+  </div>
+  <div class="start" id="volunteer">
    <h3 id="volunteer-h">Volunteer as a guide</h3>
-   <p class="hint" id="volunteer-n">Question 1 of 15</p>
-   <label for="volunteer-f">First name</label>
-   <input class="field" id="volunteer-f" type="text" autocomplete="given-name" spellcheck="false" aria-required="true" aria-describedby="volunteer-n volunteer-e">
-   <p class="err" id="volunteer-e" role="alert"></p>
-   <button class="btn main" type="submit">Next <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  </form>
+   <button class="btn main" type="button" id="volunteer-b" data-quiz="q2" aria-labelledby="volunteer-b volunteer-h">Start</button>
+  </div>
  </div>
 </section>
 
 <section id="stories">
- <h2>What it can feel like.</h2>
- <p class="lead">These two videos are examples. They use AI actors and computer voices, not real athletes or guides.</p>
  <div class="duo">
-  <div><div class="film" data-film><video preload="none" playsinline poster="/media/video3.webp" aria-label="An athlete’s side, example"><source src="/media/video3.mp4" type="video/mp4"><a href="/media/video3.mp4">An athlete’s side, example</a></video><button class="play" type="button" aria-label="Play video: An athlete’s side, example"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg></i></button></div><h3>An athlete’s side</h3><details class="say"><summary>Read what happens in this video</summary><p>An example with AI actors, not real athletes. Pieter and Anele speak on camera. Johan, Marietjie and Willem’s words are read aloud and shown on screen. They share how running and swimming changed them.</p></details></div>
-  <div><div class="film" data-film><video preload="none" playsinline poster="/media/video4.webp" aria-label="A guide’s side, example"><source src="/media/video4.mp4" type="video/mp4"><a href="/media/video4.mp4">A guide’s side, example</a></video><button class="play" type="button" aria-label="Play video: A guide’s side, example"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg></i></button></div><h3>A guide’s side</h3><details class="say"><summary>Read what happens in this video</summary><p>An example with computer voices, not real guides. Annelie, Deon, Michael and Susan’s words are read aloud and shown over blurred running scenes. They share what guiding a blind runner taught them.</p></details></div>
+  <div><h2>What sport gives you</h2><div class="film" data-film><video preload="none" playsinline poster="/media/video3.webp" aria-label="What sport gives you, example"><source src="/media/video3.mp4" type="video/mp4"><a href="/media/video3.mp4">What sport gives you, example</a></video><button class="play" type="button" aria-label="Play video: What sport gives you, example"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg></i></button></div><details class="say"><summary>Read what happens in this video</summary><p>An example with AI actors, not real athletes. Pieter and Anele speak on camera. Johan, Marietjie and Willem’s words are read aloud and shown on screen. They share how running and swimming changed them.</p></details></div>
+  <div><h2>What guiding gives you</h2><div class="film" data-film><video preload="none" playsinline poster="/media/video4.webp" aria-label="What guiding gives you, example"><source src="/media/video4.mp4" type="video/mp4"><a href="/media/video4.mp4">What guiding gives you, example</a></video><button class="play" type="button" aria-label="Play video: What guiding gives you, example"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg></i></button></div><details class="say"><summary>Read what happens in this video</summary><p>An example with computer voices, not real guides. Annelie, Deon, Michael and Susan’s words are read aloud and shown over blurred running scenes. They share what guiding a blind runner taught them.</p></details></div>
  </div>
 </section>
 
