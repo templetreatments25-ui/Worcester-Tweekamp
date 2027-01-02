@@ -78,24 +78,17 @@ const calm=matchMedia("(prefers-reduced-motion: reduce)");
 track("/api/visit",{id:rid(),src:SRC});
 
 /* ---------- page ---------- */
-const bar=$("#bar"),hero=$("#top");
+const bar=$("#bar");
 new IntersectionObserver(e=>bar.classList.toggle("on",!e[0].isIntersecting),{rootMargin:"-88px 0px 0px"}).observe($(".hero .in"));
-$("#pause").onclick=e=>{const b=e.currentTarget,off=hero.classList.toggle("still");b.setAttribute("aria-label",off?"Play the background photos":"Pause the background photos");$("path",b).setAttribute("d",off?"M8 5.5v13L18.5 12z":"M9 6v12M15 6v12")};
-
 const films=$$("[data-film]");
 films.forEach(f=>{const v=$("video",f),b=$(".play",f);
  b.onclick=()=>{v.controls=true;b.hidden=true;v.focus();v.play().catch(()=>{})};
  v.onplay=()=>{b.hidden=true;v.controls=true;films.forEach(o=>{const w=$("video",o);if(w!==v)w.pause()})};
  v.onended=()=>{if(!document.fullscreenElement){v.controls=false;b.hidden=false}}});
 
-const rail=$("#rail"),prev=$("#prev"),next=$("#next");
-const ends=()=>{prev.disabled=rail.scrollLeft<8;next.disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-8};
-const slide=d=>rail.scrollBy({left:d*rail.clientWidth*.7,behavior:calm.matches?"auto":"smooth"});
-prev.onclick=()=>slide(-1);next.onclick=()=>slide(1);rail.addEventListener("scroll",ends,{passive:true});addEventListener("resize",ends);ends();
-
 if(!calm.matches){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in-v");io.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
- $$("section h2,.way,.film,.par,.week li,.steps li,.story>div>p").forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)return;
+ $$("section h2,.film,.story p,.start").forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)return;
   const sib=[...e.parentNode.children].filter(x=>x.tagName===e.tagName).indexOf(e);e.style.setProperty("--d",Math.min(sib,3)*.08+"s");e.classList.add("rv");io.observe(e)});
 }
 
@@ -163,7 +156,7 @@ function open(k,from){
  if(!st[k].id){st[k].id=rid();track("/api/event",{id:st[k].id,quiz:k,step:st[k].step,src:SRC})}
  films.forEach(f=>$("video",f).pause());
  document.documentElement.classList.add("lock");app.showModal();render();history.pushState({app:1},"")}
-function shut(){clearTimeout(late);if(!app.open)return;keep();if(song)song.pause();app.close();app.innerHTML="";document.documentElement.classList.remove("lock");opener&&opener.focus({preventScroll:true});if(!st[K].done)say("Closed. Your answers are kept while this page is open.")}
+function shut(){clearTimeout(late);if(!app.open)return;keep();if(song)song.pause();app.close();app.innerHTML="";document.documentElement.classList.remove("lock");sync();opener&&opener.focus({preventScroll:true});if(!st[K].done)say("Closed. Your answers are kept while this page is open.")}
 let late; // closes the form even if the browser never reports the "back"
 const leave=()=>{if(busy)return;if(!(history.state&&history.state.app))return shut();history.back();clearTimeout(late);late=setTimeout(shut,500)};
 addEventListener("popstate",()=>{if(!busy)shut()});
@@ -194,5 +187,12 @@ async function send(){
  if(!ok){b.textContent="Send application";b.removeAttribute("aria-disabled");fail("We could not send your application. Check your connection and try again. Your answers are still here.");return}
  s.done=true;if(song)song.pause();try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}render()}
 
-$$("[data-apply]").forEach(b=>b.onclick=()=>open(b.dataset.apply,b));
+/* Question 1 of each quiz sits on the page. Next opens the rest, one question per screen. */
+const starts=$$(".start");
+function sync(){starts.forEach(f=>{const s=st[f.dataset.quiz];$("input",f).value=s.done?"":s.a.first||"";$("button",f).firstChild.data=!s.done&&s.step>1?"Continue ":"Next "})}
+starts.forEach(f=>{const k=f.dataset.quiz,i=$("input",f),e=$(".err",f),note=m=>{e.textContent=m;m?i.setAttribute("aria-invalid","true"):i.removeAttribute("aria-invalid")};
+ i.oninput=()=>{if(i.value.trim())note("")};
+ f.onsubmit=ev=>{ev.preventDefault();const v=i.value.trim(),m=problem(Q[k].qs[0],v);note(m);if(m)return i.focus();
+  if(st[k].done)st[k]={step:0,a:{}};
+  st[k].a.first=v;st[k].step=Math.max(1,st[k].step);open(k,$("button",f))}});
 if(history.state&&history.state.app)history.replaceState(null,"");

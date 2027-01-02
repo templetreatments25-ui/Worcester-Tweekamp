@@ -11,8 +11,7 @@
 <meta name="description" content="Worcester Tweekamp is a running and swimming club for blind, visually impaired and disabled people in Worcester, Western Cape. Join as an athlete or volunteer as a guide.">
 <meta name="theme-color" content="#0a1830">
 <link rel="icon" href="/media/icon.png" type="image/png">
-<link rel="preload" as="image" href="/media/hero1-tall.webp" media="(max-width:820px) and (orientation:portrait)" fetchpriority="high">
-<link rel="preload" as="image" href="/media/hero1.webp" media="not all and (max-width:820px) and (orientation:portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="/media/club.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="/media/archivo.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/media/atkinson.woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
@@ -27,80 +26,59 @@
 
 <header class="top" id="bar">
  <a class="brand" href="#top"><img src="/media/mark.webp" width="214" height="141" alt="">Worcester<br>Tweekamp</a>
- <nav aria-label="Main"><a href="#raceday">Race day</a><a href="#training">Training</a><a href="#about">Our story</a></nav>
- <button class="btn main" type="button" data-apply="q1">Join the club</button>
+ <nav aria-label="Main"><a href="#about">About</a><a href="#raceday">Race day</a><a href="#meet">Meet the club</a></nav>
+ <a class="btn main" href="#join">Join the club</a>
 </header>
 
 <main id="main" tabindex="-1">
 <div class="hero" id="top">
- <div id="slides" aria-hidden="true"><picture class="slide"><source media="(max-width:820px) and (orientation:portrait)" srcset="/media/hero1-tall.webp"><img src="/media/hero1.webp" alt="" width="1280" height="664" fetchpriority="high"></picture><picture class="slide"><source media="(max-width:820px) and (orientation:portrait)" srcset="/media/hero2-tall.webp"><img src="/media/hero2.webp" alt="" width="1280" height="664" loading="lazy" decoding="async"></picture><picture class="slide"><source media="(max-width:820px) and (orientation:portrait)" srcset="/media/hero3-tall.webp"><img src="/media/hero3.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture></div>
+ <img class="bg" src="/media/club.webp" width="1280" height="960" alt="Eight smiling people stand close together under a tree, most of them in the club’s blue and green shirts." fetchpriority="high">
  <div class="in">
   <h1><span><b>Run.</b></span> <span><b>Swim.</b></span> <span><b>Belong.</b></span></h1>
-  <p>A sports club in Worcester for people living with disabilities, and for those who run beside them.</p>
-  <div class="acts"><button class="btn main" type="button" data-apply="q1">Join the club <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn line" type="button" data-apply="q2">Become a guide</button></div>
+  <div class="acts"><a class="btn main" href="#join">Join the club <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn line" href="#volunteer">Become a guide</a></div>
  </div>
- <button class="btn pause" id="pause" type="button" aria-label="Pause the background photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
 </div>
 
-<section id="ways">
- <h2>Two ways in.</h2>
- <div class="ways">
-  <article class="way" id="join">
-   <div class="ph"><img src="/media/athlete.webp" width="850" height="664" alt="An athlete in a club vest and a guide walk side by side down a grass track." loading="lazy" decoding="async"></div>
-   <h3>Come as an athlete</h3>
-   <p>For blind and visually impaired people, and people with other special needs. Everyone who applies is welcome, so come just as you are.</p>
-   <button class="btn main" type="button" data-apply="q1">Join the club</button>
-  </article>
-  <article class="way" id="volunteer">
-   <div class="ph"><img src="/media/g-four.webp" width="960" height="498" alt="Four smiling club members with their arms around each other on a sports field. One holds a guide cord." loading="lazy" decoding="async"></div>
-   <h3>Come as a guide</h3>
-   <p>Run beside an athlete so they can race safely and with confidence. You don’t need to have guided before.</p>
-   <button class="btn line" type="button" data-apply="q2">Become a guide</button>
-  </article>
+<section id="about">
+ <h2>Started for blind athletes. Open to many more.</h2>
+ <div class="story">
+  <p>Worcester Tweekamp began about four years ago through Innovation for the Blind, to give people living with disabilities real chances to play sport.</p>
+  <p>Training builds skill, confidence and friendship. Athletes who want to compete can take part in Boland Tweekamp competitions.</p>
  </div>
- <p class="unsure"><strong>Not sure which one?</strong> If you would like support to run or swim, come as an athlete. If you would like to give that support, come as a guide.</p>
 </section>
 
 <section class="dark" id="raceday">
  <h2>See a race day.</h2>
  <div class="film" data-film><video preload="none" playsinline poster="/media/video1.webp" aria-label="Race day: running and swimming"><source src="/media/video1.mp4" type="video/mp4"><a href="/media/video1.mp4">Race day: running and swimming</a></video><button class="play" type="button" aria-label="Play video: Race day: running and swimming"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg></i></button></div>
  <details class="say"><summary>Read what happens in this video</summary><p>Athletes race in the pool and run on a grass field, many of them beside a guide. You hear the crowd cheering them on.</p></details>
- <div class="railhead"><h3>Around the club</h3><div class="railbtns"><button class="btn line" type="button" id="prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn line" type="button" id="next" aria-label="More photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
- <ul class="rail" id="rail" tabindex="0" aria-label="Club photos, scrolls sideways">
-<li><div class="ph"><img src="/media/g-coach.webp" width="450" height="590" alt="A coach leans over the pool edge to guide a swimmer in a club cap to the wall." loading="lazy" decoding="async"></div><p>Finding the wall at training</p></li>
-<li><div class="ph"><img src="/media/g-boland.webp" width="960" height="498" alt="Six athletes in navy and yellow Boland vests stand close together at a stadium." loading="lazy" decoding="async"></div><p>In Boland colours</p></li>
-<li><div class="ph"><img src="/media/g-lineup.webp" width="960" height="559" alt="Runners and their guides line up on a grass track before the start." loading="lazy" decoding="async"></div><p>Lining up for the start</p></li>
-<li><div class="ph"><img src="/media/g-medals.webp" width="824" height="606" alt="Four men stand in front of an SA Biathlon banner, three of them wearing medals." loading="lazy" decoding="async"></div><p>Medals at SA Biathlon</p></li>
-<li><div class="ph"><img src="/media/g-bench.webp" width="960" height="569" alt="Athletes in blue and green club vests sit together in the shade and talk." loading="lazy" decoding="async"></div><p>Between races</p></li>
-<li><div class="ph"><img src="/media/g-track.webp" width="960" height="579" alt="Five athletes in yellow Boland vests sit beside a red athletics track, seen from behind." loading="lazy" decoding="async"></div><p>Watching the track</p></li>
-<li><div class="ph"><img src="/media/g-shade.webp" width="960" height="579" alt="Club members rest on the grass under a tree with their bags and blankets." loading="lazy" decoding="async"></div><p>Rest in the shade</p></li>
- </ul>
 </section>
 
-<section id="training">
- <h2>Twice a week, one hour.</h2>
- <ul class="week">
-  <li><b>Monday</b><span>Running</span><span class="t">17:15 to 18:15</span></li>
-  <li><b>Wednesday</b><span>Swimming</span><span class="t">17:15 to 18:15</span></li>
- </ul>
- <div class="where"><p><strong>Worcester Gymnasium</strong>, Worcester, Western Cape<br><span>Days and times can change, so check with us before your first visit.</span></p>
- <a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Worcester+Gymnasium%2C+Worcester%2C+Western+Cape" target="_blank" rel="noopener">Get directions<span class="sr"> (opens Google Maps in a new tab)</span></a></div>
- <ol class="steps">
-  <li><h3>Tell us about you</h3><p>A few short questions, one at a time. It takes three to five minutes.</p></li>
-  <li><h3>Hear from Andre</h3><p>Andre Burger follows up with every person who applies.</p></li>
-  <li><h3>Meet us there</h3><p>Come to your first practice and get to know the club.</p></li>
- </ol>
+<section id="meet">
+ <h2>Meet the club with Andre.</h2>
+ <div class="film" data-film><video preload="none" playsinline poster="/media/video2.webp" aria-label="Meet the club with Andre Burger"><source src="/media/video2.mp4" type="video/mp4"><a href="/media/video2.mp4">Meet the club with Andre Burger</a></video><button class="play" type="button" aria-label="Play video: Meet the club with Andre Burger"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg></i></button></div>
+ <details class="say"><summary>Read what happens in this video</summary><p>A voice-over introduces the club while photos of training and competitions are shown. It covers who the club is for, when we run and swim, and how members grow. The voice is in Afrikaans and is a computer voice speaking for Andre.</p></details>
 </section>
 
-<section class="tint" id="about">
- <h2>Started for blind athletes. Open to many more.</h2>
- <div class="ph par wide" style="margin-top:56px"><img src="/media/club.webp" srcset="/media/club-800.webp 800w, /media/club.webp 1280w" sizes="(max-width:1240px) 94vw, 1200px" width="1280" height="960" alt="Eight smiling people stand close together under a tree, most of them in the club’s blue and green shirts." loading="lazy" decoding="async"></div>
- <div class="story">
-  <div><p>Worcester Tweekamp began about four years ago through Innovation for the Blind, to give people living with disabilities real chances to play sport.</p>
-  <p>Training builds skill, confidence and independence. Around it grow teamwork and friendship, and a community that has come closer together.</p>
-  <p>Athletes who want to compete can take part in Boland Tweekamp competitions.</p></div>
-  <div><div class="film" data-film><video preload="none" playsinline poster="/media/video2.webp" aria-label="Meet the club with Andre Burger"><source src="/media/video2.mp4" type="video/mp4"><a href="/media/video2.mp4">Meet the club with Andre Burger</a></video><button class="play" type="button" aria-label="Play video: Meet the club with Andre Burger"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg></i></button></div>
-  <details class="say"><summary>Read what happens in this video</summary><p>A voice-over introduces the club while photos of training and competitions are shown. It covers who the club is for, when we run and swim, and how members grow. The voice is in Afrikaans and is a computer voice speaking for Andre.</p></details></div>
+<section class="tint" id="apply">
+ <h2>Tell us about you.</h2>
+ <p class="lead">A few short questions, one at a time. It takes three to five minutes.</p>
+ <div class="quizzes">
+  <form class="start" id="join" data-quiz="q1" aria-labelledby="join-h" novalidate>
+   <h3 id="join-h">Join as an athlete</h3>
+   <p class="hint" id="join-n">Question 1 of 16</p>
+   <label for="join-f">First name</label>
+   <input class="field" id="join-f" type="text" autocomplete="given-name" spellcheck="false" aria-required="true" aria-describedby="join-n join-e">
+   <p class="err" id="join-e" role="alert"></p>
+   <button class="btn main" type="submit">Next <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <form class="start" id="volunteer" data-quiz="q2" aria-labelledby="volunteer-h" novalidate>
+   <h3 id="volunteer-h">Volunteer as a guide</h3>
+   <p class="hint" id="volunteer-n">Question 1 of 15</p>
+   <label for="volunteer-f">First name</label>
+   <input class="field" id="volunteer-f" type="text" autocomplete="given-name" spellcheck="false" aria-required="true" aria-describedby="volunteer-n volunteer-e">
+   <p class="err" id="volunteer-e" role="alert"></p>
+   <button class="btn main" type="submit">Next <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
  </div>
 </section>
 
@@ -114,8 +92,8 @@
 </section>
 
 <section class="dark end">
- <h2>There is a place for you.</h2>
- <div class="acts"><button class="btn main" type="button" data-apply="q1">Join the club <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn line" type="button" data-apply="q2">Become a guide</button></div>
+ <h2>Meet us there.</h2>
+ <p class="lead">Come to your first practice and get to know the club.</p>
  <p class="ask">A question first? <a href="mailto:templetreatments25@gmail.com?subject=Question%20about%20Worcester%20Tweekamp">Email us</a></p>
 </section>
 </main>
