@@ -95,9 +95,8 @@ if(!calm.matches){
 /* ---------- application: one question per screen ---------- */
 const app=$("#app"),st={q1:{step:0,a:{}},q2:{step:0,a:{}}};
 const TITLE={q1:"Join the club",q2:"Become a guide"},SHORT={first:"First name",last:"Surname",age:"Age",gender:"Gender",email:"Email",phone:"Mobile number",aid:"Medical aid",dis:"Disability",dstat:"Disability",worc:"In Worcester",club:"Sports clubs",freq:"Exercise",sports:"Sports",will:"Practice",start:"Start date",lift:"Transport",why:"Your reason",guided:"Experience",avail:"Availability",circ:"Circumstances"};
-const X='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-/* Every start first offers the club song. Choosing it adds pause, mute and stop buttons above the questions. */
-let gate=false,K="q1",editing=false,opener=null,song=null,busy=false;
+/* Start plays the club song and goes straight to the first question. Pause, mute, stop and exit sit above the questions. */
+let K="q1",editing=false,opener=null,song=null,busy=false;
 const wc=t=>t.trim()?t.trim().split(/\s+/).length:0;
 const digits=v=>String(v).replace(/\D/g,"").replace(/^(?:00)?27(?=\d{9}$)/,"0").replace(/^(?:00)?270(?=\d{9}$)/,"0");
 const show=(x,v)=>{if(!x.o)return v||"";if(x.t==="check")return(v||[]).map(i=>x.o.find(o=>o.v===i).en).join(", ");const o=x.o.find(o=>String(o.v)===String(v));return o?o.en:""};
@@ -120,20 +119,21 @@ function field(x,v){
  if(x.t==="age")return`<div class="age">${label}<input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-required="true" value="${esc(v)}" ${base}><div class="dial" aria-hidden="true"><div class="ticks" tabindex="-1">${Array.from({length:100},(_,i)=>i%10?"<s></s>":`<s data-n="${i}"></s>`).join("")}</div></div></div>`;
  const t={text:'type="text"',email:'type="email" autocomplete="email" autocapitalize="none"',tel:'type="tel" autocomplete="tel" placeholder="082 123 4567"'}[x.t],ac={first:'autocomplete="given-name"',last:'autocomplete="family-name"'}[x.id]||"";
  return`${label}<input class="field" ${t} ${ac} spellcheck="false" aria-required="true" value="${esc(v)}" ${base}>`}
-const headHTML=()=>`<div class="ahead"><strong id="apptitle">${TITLE[K]}</strong><button class="icb" type="button" data-do="close" aria-label="Close. Your answers are kept while this page is open" title="Close">${X}</button></div>`;
+const headHTML=()=>`<div class="ahead"><strong id="apptitle">${TITLE[K]}</strong>${st[K].done?"":`<button class="exit" type="button" data-do="close">Exit</button>`}</div>`;
 const musicHTML=()=>song?`<div class="tune" role="group" aria-label="Music"><button type="button" data-do="play">${song.paused?"Play music":"Pause music"}</button><button type="button" data-do="mute" aria-pressed="${song.muted}">Mute</button><button type="button" data-do="stop">Stop music</button></div>`:"";
+const label=()=>{const p=$("[data-do=play]",app);if(p&&song)p.textContent=song.paused?"Play music":"Pause music"};
+const tune=()=>{song=new Audio("/media/quiz.mp3");song.loop=true;song.volume=.15;song.onplay=song.onpause=label;song.play().catch(label)};
 const hush=()=>{if(song){song.pause();song.currentTime=0;song=null}};
 function render(){
  const s=st[K],qs=Q[K].qs,n=qs.length,x=qs[s.step];let h;
- if(gate)h=`<form>${headHTML()}<div class="abody"><h2 class="q" tabindex="-1" data-focus>Background music</h2><p>A music track will play softly in the background while you answer the questions. You can pause, mute or stop it at any time, and the quiz works without it.</p></div><div class="anav pick"><button class="btn main" type="button" data-do="with">Continue with music</button><button class="btn line" type="button" data-do="without">Continue without music</button></div></form>`;
- else if(s.done)h=`<form>${headHTML()}<div class="abody done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg><h2 class="q" tabindex="-1" data-focus style="margin-top:16px">Thank you, ${esc(s.a.first)}.</h2><p>Your application is in, and the club will contact you.</p><p>Training is at Worcester Gymnasium: running on Mondays and swimming on Wednesdays, both 17:15 to 18:15.</p></div><div class="anav"><button class="btn main" type="button" data-do="close">Back to the website</button></div></form>`;
+ if(s.done)h=`<form>${headHTML()}<div class="abody done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg><h2 class="q" tabindex="-1" data-focus style="margin-top:16px">Thank you, ${esc(s.a.first)}.</h2><p>Your application is in, and the club will contact you.</p><p>Training is at Worcester Gymnasium: running on Mondays and swimming on Wednesdays, both 17:15 to 18:15.</p></div><div class="anav"><button class="btn main" type="button" data-do="close">Back to the website</button></div></form>`;
  else if(x){const left=Math.max(1,Math.ceil((n-s.step)*15/60));
-  h=`<form novalidate>${headHTML()}${musicHTML()}<div class="prog" id="where"><p>${editing?"Changing one answer":(PERS[K].includes(x.id)?"About you":"About sport and the club")+`<span aria-hidden="true"> · </span><span class="sr">. About </span>${left} min left`}</p><div aria-hidden="true"><i style="transform:scaleX(${(s.step+1)/n})"></i></div></div><div class="abody"><div class="swap">${field(x,s.a[x.id])}</div><p class="err" id="err" role="alert"></p></div><div class="anav"><button class="btn line" type="button" data-do="back">${s.step||editing?"Back":"Close"}</button><button class="btn main" type="submit">${editing?"Save answer":"Next"}</button></div></form>`}
+  h=`<form novalidate>${headHTML()}${musicHTML()}<div class="prog" id="where"><p>${editing?"Changing one answer":(PERS[K].includes(x.id)?"About you":"About sport and the club")+`<span aria-hidden="true"> · </span><span class="sr">. About </span>${left} min left`}</p><div aria-hidden="true"><i style="transform:scaleX(${(s.step+1)/n})"></i></div></div><div class="abody"><div class="swap">${field(x,s.a[x.id])}</div><p class="err" id="err" role="alert"></p></div><div class="anav">${s.step||editing?`<button class="btn line" type="button" data-do="back">Back</button>`:""}<button class="btn main" type="submit">${editing?"Save answer":"Next"}</button></div></form>`}
  else{const kid=+s.a.age<18;
   h=`<form novalidate>${headHTML()}${musicHTML()}<div class="abody"><h2 class="q" tabindex="-1" data-focus>Check your answers</h2><dl class="rev">${qs.map((q,i)=>`<div><span><dt>${esc(SHORT[q.id])}</dt><dd>${esc(show(q,s.a[q.id]))||"Not answered"}</dd></span><button type="button" data-edit="${i}" aria-label="Change ${esc(SHORT[q.id].toLowerCase())}">Change</button></div>`).join("")}</dl><label class="opt consent"><input type="checkbox" id="ok" aria-describedby="err" ${s.ok?"checked":""}><span>${kid?"I am the applicant’s parent or guardian, and I agree that Worcester Tweekamp may use these answers to respond to this application (POPIA).":"I agree that Worcester Tweekamp may use my answers to respond to my application (POPIA)."}</span></label><p style="margin-top:12px"><a href="/privacy" target="_blank" rel="noopener">How we look after your information<span class="sr"> (opens in a new tab)</span></a></p><p class="err" id="err" role="alert"></p></div><div class="anav"><button class="btn line" type="button" data-do="back">Back</button><button class="btn main" type="submit">Send application</button></div></form>`}
  app.innerHTML=h;
  const f=$("[data-focus]",app);f&&f.focus({preventScroll:true});
- if(x&&!s.done&&!gate){if(x.t==="age")dial($("#f",app),$(".ticks",app));
+ if(x&&!s.done){if(x.t==="age")dial($("#f",app),$(".ticks",app));
   if(!x.o)$("#f",app).addEventListener("input",ready);else app.querySelectorAll("input").forEach(i=>i.onchange=ready);ready()}
 }
 /* Next looks inactive until there is an answer, but stays reachable so a screen reader user hears what is missing. */
@@ -153,13 +153,13 @@ function dial(inp,t){const w=12;let mine=false,user=false;
  inp.addEventListener("input",()=>{inp.value=inp.value.replace(/\D/g,"");user=false;if(inp.value!=="")to(+inp.value,true)});
  inp.addEventListener("keydown",e=>{const d={ArrowUp:1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];if(!d)return;e.preventDefault();user=false;const n=Math.max(0,Math.min(99,(inp.value===""?30:+inp.value)+d));inp.value=n;to(n,true);ready()})}
 
-function keep(){if(gate)return;const s=st[K],x=Q[K].qs[s.step];if(x&&!s.done)s.a[x.id]=read(x)}
+function keep(){const s=st[K],x=Q[K].qs[s.step];if(x&&!s.done)s.a[x.id]=read(x)}
 function open(k,from){
- K=k;opener=from;editing=false;gate=true;const s=st[k];
+ K=k;opener=from;editing=false;const s=st[k];
  if(s.done)st[k]={step:0,a:{}};
  if(!st[k].id){st[k].id=rid();track("/api/event",{id:st[k].id,quiz:k,step:st[k].step,src:SRC})}
  films.forEach(f=>$("video",f).pause());
- document.documentElement.classList.add("lock");app.showModal();render();history.pushState({app:1},"")}
+ document.documentElement.classList.add("lock");tune();app.showModal();render();history.pushState({app:1},"")}
 function shut(){clearTimeout(late);if(!app.open)return;keep();hush();app.close();app.innerHTML="";document.documentElement.classList.remove("lock");sync();opener&&opener.focus({preventScroll:true});if(!st[K].done)say("Closed. Your answers are kept while this page is open.")}
 let late; // closes the form even if the browser never reports the "back"
 const leave=()=>{if(busy)return;if(!(history.state&&history.state.app))return shut();history.back();clearTimeout(late);late=setTimeout(shut,500)};
@@ -171,13 +171,11 @@ app.addEventListener("click",e=>{
  const b=e.target.closest("[data-do]");if(!b)return;const s=st[K],n=Q[K].qs.length;
  if(b.dataset.do==="close")leave();
  const d=b.dataset.do;
- if(d==="with"){song=new Audio("/media/quiz.mp3");song.loop=true;song.volume=.15;song.onplay=song.onpause=()=>{const p=$("[data-do=play]",app);if(p&&song)p.textContent=song.paused?"Play music":"Pause music"};song.play().catch(()=>{})}
- if(d==="with"||d==="without"){gate=false;render()}
  if(d==="play")song.paused?song.play().catch(()=>{}):song.pause();
  if(d==="mute"){song.muted=!song.muted;b.setAttribute("aria-pressed",song.muted)}
  if(d==="stop"){song.pause();song.currentTime=0}
  if(b.dataset.do==="back"){if(editing){editing=false;s.step=n}else if(s.step===0)return leave();else{if(s.step===n)s.ok=$("#ok",app).checked;keep();s.step--}render()}});
-app.addEventListener("submit",e=>{e.preventDefault();if(busy||gate)return;const s=st[K],qs=Q[K].qs,x=qs[s.step];
+app.addEventListener("submit",e=>{e.preventDefault();if(busy)return;const s=st[K],qs=Q[K].qs,x=qs[s.step];
  if(!x)return send();
  const v=read(x),m=problem(x,v);if(m){fail(m);const f=$("#f",app)||$("input",app);f.focus();return}
  s.a[x.id]=v;if(editing){editing=false;s.step=qs.length;if(x.id==="age")s.ok=false}else s.step++;
